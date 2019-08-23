@@ -3,9 +3,9 @@ Currently there are two ways to collaborate with CATAP developers using C++:
 1. Extend the C++ library for your chosen Hardware type
 2. Extend the Python library by exposing your C++ contributions
 
-We will discuss the second option in more detail in the [adding a new hardware class](../Cpp-Dev:-Adding-a-New-Hardware-Class) section. 
+We will discuss the second option in more detail in the [adding a new hardware class](./Cpp-Dev:-Adding-a-New-Hardware-Class) section. 
 
-For now, we will lay out the coding standards for C++ developers wishing to collaborate with CATAP, and briefly list the [tools and libraries](../Cpp-Dev:-Tools,-Libraries,-and-Configurations) we use; before showing you how to get started!
+For now, we will lay out the coding standards for C++ developers wishing to collaborate with CATAP, and briefly list the [tools and libraries](./Cpp-Dev:-Tools,-Libraries,-and-Configurations) we use; before showing you how to get started!
 
 ***
 
