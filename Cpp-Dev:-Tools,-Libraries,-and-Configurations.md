@@ -8,5 +8,10 @@ The following list of tools are fundamental to CATAP development, and can be ext
   - [EPICS Channel Access](https://epics.anl.gov/base/R3-14/12-docs/CAref.html): A C++ API for communicating with IOCs (I/O Controllers) using EPICS Channel Access protocol.
 
 ### Libraries
+The libraries that CATAP uses are directly tied to the list of tools above, here we will list the exact libraries (with versions) that CATAP currently uses:
 
+  - Boost libraries
+  - Com and CA libraries
+  - yaml-cpp library
+  - Python libraries
 ### Configurations 
