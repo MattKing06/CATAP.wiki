@@ -58,4 +58,4 @@ Variable Names / Type Prefixes
   - variable names in CATAP are camelCase: `std::map<std::string, std::string> allowedHardwareTypes`
 
 Local variables used as integer loop counters
-  - As an exception, these may use very short names like i, j, count etc.: `for( int count = 0; count < 5; count ++ )`
+  - As an exception, these may use very short names like i, j, count etc. `for( int count = 0; count < 5; count ++ )`
