@@ -36,3 +36,8 @@ Release builds cannot be debugged with the same depth of information. The compil
 For more information on the difference between Debug and Release builds, [see here](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-set-debug-and-release-configurations?view=vs-2019).
 
 #### x64/x32 bit build
+The main dependance on your x64/x32 bit build of CATAP is which flavour of the third-party libraries you have installed. If you want to build CATAP for a x64-bit operating system, and you only have x32-bit Python/Boost/EPICS/YAML libraries, then build will be unsuccessful.
+
+The important thing to remember is to keep all of your library versions consistent! If you want to build the CATAP Python library as a x64-bit python library, then all the associated Boost, EPICS, YAML-cpp libraries must also be x64-bit, as well as your Python executable!
+
+Instructions for installing tools, libraries, and setting configurations will be covered [here](./Cpp-Dev:-What-Do-You-Need%3F)
