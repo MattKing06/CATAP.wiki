@@ -19,4 +19,20 @@ Depending on the configuration of CATAP you wish to work with (Release/Debug/Sha
 
 The process of setting up the correct configuration for your build is handled by CMake, so it's advised to build the complete set of flavours available for each library, and let CMake do the rest of the work!
 
-### Configurations 
+### Configurations
+There are two main things to consider with configurations:
+1. Debug/Release build
+2. x64/x32 bit build
+
+CATAP aims to give flexibility to the developer by providing all combinations of the above configurations: (`Debugx32,Debugx64,Releasex32,Releasex64`). However, as a developer, you will mostly build x64 bit Debug builds.
+
+#### Debug/Release build
+
+
+Debug builds benefit from being `Debuggable`, this allows you to insert breakpoints that will pause running code, provide details of local variables during runtime, and run your code line-by-line for inspection. For more information about the process of debugging [see here](https://docs.microsoft.com/en-us/visualstudio/debugger/debugging-absolute-beginners?view=vs-2019)
+
+Release builds cannot be debugged with the same depth of information. The compiler also tries to optimize your code for a Release build, ready to be as fast as possible for the users. Think of a release build as the official library you want to use, after any bugs have been fixed using the Debug build.
+
+For more information on the difference between Debug and Release builds, [see here](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-set-debug-and-release-configurations?view=vs-2019).
+
+#### x64/x32 bit build
