@@ -43,6 +43,7 @@ The following list of policies are concerned with the general conventions of sou
 2. Once these files have been added to the codebase, the CMakeLists for that folder need to updated to include the new files
 3. Header files (.h) should generally contain no more than one class definition (unless deemed otherwise by CATAP developers)
 4. At the top of all header files, commented, should be: Class name, Class Description, Author, Date Authored, and Licence. Followed by the `#include` for that header, forward declarations for classes, typedefs, and finally the class definition.
+5. All header files must contain #ifndef blocks [include guards)](https://www.learncpp.com/cpp-tutorial/header-guards/)
 5. Unless an `#include` is necessary for the header (.h) to compile successfully, it should be added to the .cpp file. This ensures that when we include the header, we are only including necessary headers.
 
 ***
