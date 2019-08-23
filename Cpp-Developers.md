@@ -7,11 +7,15 @@ We will discuss the second option in more detail in the [adding a new hardware c
 
 For now, we will lay out the coding standards for C++ developers wishing to collaborate with CATAP, and briefly list the tools and libraries we use; before showing you how to get started!
 
+***
+
 ## Coding Standards
 The coding standards for CATAP are primarily focussed on the programming language standards of C++ ([ISO C++](https://isocpp.org/wiki/faq/coding-standards)) as well standards defined by the developers of CATAP. The standards are a way to promote the creation of readable code whilst providing a level of consistency across developers.
 
 ### CATAP C++ Standards
 The CATAP C++ Standards are a general guideline for developers, if at any time a standard is too restrictive or cannot be adhered to, it should be discussed with the other CATAP developers to see if it is necessary to change the standards listed below.
+
+***
 
 #### File structure
 Currently there are 8 directories for the classes in CATAP:
@@ -31,6 +35,8 @@ Clicking one of the links above you can see, within these 8 directories, we have
 
 This file structure is typical for software development, and gives you a hint as to where the files you are looking for may be.
 
+***
+
 #### Files
 The following list of policies are concerned with the general conventions of source code files for CATAP:
 1. All .cpp files must have an associated .h file and <class-name>Test.cpp file, located in their appropriate folders.
@@ -38,6 +44,8 @@ The following list of policies are concerned with the general conventions of sou
 3. Header files (.h) should generally contain no more than one class definition (unless deemed otherwise by CATAP developers)
 4. At the top of all header files, commented, should be: Class name, Class Description, Author, Date Authored, and Licence. Followed by the `#include` for that header, forward declarations for classes, typedefs, and finally the class definition.
 5. Unless an `#include` is necessary for the header (.h) to compile successfully, it should be added to the .cpp file. This ensures that when we include the header, we are only including necessary headers.
+
+***
 
 #### Naming Conventions
 
@@ -59,3 +67,4 @@ Variable Names / Type Prefixes
 
 Local variables used as integer loop counters
   - As an exception, these may use very short names like i, j, count etc. `for( int count = 0; count < 5; count ++ )`
+
