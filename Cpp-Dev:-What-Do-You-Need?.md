@@ -98,7 +98,51 @@ Linux users can install git using their chosen package manager, instructions to 
 
 #### Boost Libraries
 
-[here](https://www.boost.org/users/history/version_1_63_0.html)
+Installing the Boost libraries happens in two parts, configuring the build, and then finally the build itself. You can find the library source code for Boost 1.63.0 [here](https://www.boost.org/users/history/version_1_63_0.html).
+
+#### Configuring the build
+To configure Boost we must use the Bootstrap tool that comes with Boost. Open a command line in the directory of the boost source code you have just downloaded and type the following commands:
+- To ensure the correct environment variables have been set for the MSVC compiler:
+```
+# change directory to Visual Studio installation directory
+cd C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC
+# run the batch script to set the appropriate enviroment variables
+vcvarsall.bat
+# if you only want 32-bit boost libraries, change directory, and run the batch script 
+cd bin
+vcvars32.bat
+# if you only want 64-bit boost libraries, change directory, and run the batch script
+cd amd64
+vcvars64.bat
+```
+
+now to configure Boost, using the same command line window:
+```
+# change directory back to the boost download folder
+cd C:\<where-you-installed-boost>\
+```
+
+- Open the file `project-config.jam` and add/change the Python section to this:
+```
+# ---------------------
+# Python configuration.
+# ---------------------
+
+# Configure specific Python version.
+using python : 3.6 : C:\\Python36\\python.exe 
+	: C:\\Python36\\include
+	: C:\\Python36\\libs
+	: <python-debugging>off ;
+ 
+```
+- This will tell boost where to find Python 3.6 when it needs to build the Boost.Python libraries.
+
+- Now we are ready to run the Bootstrap script:
+
+```
+bootstrap.bat --with-python3
+```
+#### Building Boost
 
 ***
 
