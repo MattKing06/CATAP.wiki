@@ -1,6 +1,6 @@
 ### Tools
 To setup your local version of CATAP you will need to build our third-party libraries, and install the following tools:
-  - CMake ([download installer here]())
+  - CMake 3.13.2 ([download installer here]())
   - Python 3.6.7, comes with the option of Debug version and PythonLibs ([download installer here]())
   - Visual Studio Community ([download installer here]())
   - Git ([download installer here]())
@@ -18,9 +18,33 @@ After you have downloaded the source files and build tools, follow the instructi
 
 #### CMake
 
+For Windows users, once you have downloaded the installer, complete the installation wizard, and you should be ready to use CMake.
+
+For Linux users, you can install CMake by using your chosen package manager: `apt-get` or `yum` depending on your flavour of linux. 
+
+The version of CMake used by CATAP is 3.13.2 but most sub-versions of CMake 3 will work, so your installation command will be of the form:
+`sudo apt-get install cmake` (on Ubuntu this will install CMake 3.10.2)
+
+If you wish to upgrade the default installation on Linux, instructions can be found [here](https://www.claudiokuenzler.com/blog/796/install-upgrade-cmake-3.12.1-ubuntu-14.04-trusty-alternatives)
+
+
 ***
 
 #### Python 
+
+For Windows users, you can download the Python 3 installer [here](https://www.python.org/downloads/release/python-367/). Make sure you download the appropriate installer for your architechture (x64/x32-bit).
+
+For Linux users, to get Python 3.6.7, you will have to build from source
+##### Download, configure, and build
+Follow the commands below to download, configure, and build Python 3.6.7 (this will take a while...)
+```
+wget --no-check-certificate https://www.python.org/ftp/python/3.6.7/Python-3.6.7.tgz
+tar -xzvf Python-3.6.7.tgz
+cd Python-3.6.7/
+./configure --prefix=/usr/local/python3.6 --enable-optimizations --with-pydebug
+make -j4 && make install
+```
+
 
 ***
 
