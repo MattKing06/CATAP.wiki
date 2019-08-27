@@ -87,9 +87,18 @@ gcc --version
 
 #### Git
 
+If Git is not already installed on your machine, you can install it in the follows ways:
+
+Windows users can download the installer [here](https://git-scm.com/download/win), follow the wizard through and your installation should be done!
+
+Linux users can install git using their chosen package manager, instructions to do that can be found on the git webpage [here](https://git-scm.com/download/linux).
+
+
 ***
 
 #### Boost Libraries
+
+[here](https://www.boost.org/users/history/version_1_63_0.html)
 
 ***
 
