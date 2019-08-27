@@ -2,7 +2,7 @@
 To setup your local version of CATAP you will need to build our third-party libraries, and install the following tools:
   - CMake 3.13.2 ([download installer (.msi) here](https://github.com/Kitware/CMake/releases/tag/v3.13.2))
   - Python 3.6.7, comes with the option of Debug version and PythonLibs ([download installer here](https://www.python.org/downloads/release/python-367/))
-  - Visual Studio Community 2013 ([download installer here](https://visualstudio.microsoft.com/vs/older-downloads/))
+  - Visual Studio Community 2013 ([download installer here](https://my.visualstudio.com/Downloads?q=visual%20studio%202013&wt.mc_id=o~msft~vscom~older-downloads))
   - Git ([download installer here](https://git-scm.com/download/win))
 ### Third-party Libraries
 You can find the sources and build tools for our third-party libraries below:
