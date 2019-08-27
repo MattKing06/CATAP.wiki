@@ -42,8 +42,8 @@ Follow the commands below to download, configure, and build Python 3.6.7 (this w
 wget --no-check-certificate https://www.python.org/ftp/python/3.6.7/Python-3.6.7.tgz
 tar -xzvf Python-3.6.7.tgz
 cd Python-3.6.7/
-./configure --prefix=/usr/local/python3.6 --enable-optimizations --with-pydebug
-make -j4 && make install
+sudo ./configure --prefix=/usr/local/python3.6 --enable-optimizations --with-pydebug
+sudo make -j4 && make install
 ```
 ##### Running Python
 
