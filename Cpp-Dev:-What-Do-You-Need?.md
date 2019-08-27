@@ -100,7 +100,7 @@ Linux users can install git using their chosen package manager, instructions to 
 
 Installing the Boost libraries happens in two parts, configuring the build, and then finally the build itself. You can find the library source code for Boost 1.63.0 [here](https://www.boost.org/users/history/version_1_63_0.html).
 
-#### Configuring the build
+##### Configuring the build
 To configure Boost we must use the Bootstrap tool that comes with Boost. Open a command line in the directory of the boost source code you have just downloaded and type the following commands:
 - To ensure the correct environment variables have been set for the MSVC compiler:
 ```
@@ -142,8 +142,17 @@ using python : 3.6 : C:\\Python36\\python.exe
 ```
 bootstrap.bat --with-python3
 ```
-#### Building Boost
+##### Building Boost
 
+To build boost for Windows, run the following command:
+ - for x64 bit libraries
+```
+b2 -j4 toolset=msvc-12.0 address-model=64 architecture=x86 --build-type=complete stage --stagedir=stage/x64 
+```
+ - for x32 bit libraries
+```
+b2 -j4 toolset=msvc-12.0 address-model=32 architecture=x86 --build-type=complete stage --stagedir=stage/x32 
+```
 ***
 
 #### EPICS Base 3.14.12.5
