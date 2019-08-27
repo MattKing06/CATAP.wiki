@@ -10,7 +10,8 @@ You can find the sources and build tools for our third-party libraries below:
   - Boost Libraries ([download .zip file here]())
   - EPICS Base 3.14.12.5 ([download .zip file here]())
   - YAML C++ Library ([git clone here]()) 
-  - Visual Studio Libraries ([download installer here]())
+  - Visual Studio Libraries [Windows users] ([download installer here]())
+  - GCC [Linux users]
 
 After you have downloaded the source files and build tools, follow the instructions below to compile the third-party libraries.
 
@@ -44,11 +45,27 @@ cd Python-3.6.7/
 ./configure --prefix=/usr/local/python3.6 --enable-optimizations --with-pydebug
 make -j4 && make install
 ```
+##### Running Python
+
+You still might not be able to run Python 3 directly from command line because your `/usr/local/` path may not be in your system-path. To solve this, we add a couple of soft-links by running the commands below:
+```
+ln -s /usr/local/python3.6.7/bin/python3.6 /usr/bin/python3
+ln -s /usr/local/python3.6.7/bin/python3.6 /usr/bin/python3.6
+```
+Now you can run Python 3.6.7 from command line:
+
+`python3`
+ 
+
 
 
 ***
 
 #### Visual Studio Community & Libraries
+
+***
+
+#### GCC
 
 ***
 
