@@ -63,9 +63,25 @@ Now you can run Python 3.6.7 from command line:
 
 #### Visual Studio Community & Libraries
 
+Once you have downloaded the Visual Studio Community 2013 (with update 5) installer, complete the wizard. The MSVC compiler, linker, and associated libraries should be packaged within the installation, so once the install is complete, you should be ready to move onto the next steps. 
+
 ***
 
 #### GCC
+
+The MSVC compiler, linker, and libraries are not recommended for use of Linux systems. So CATAP builds support GCC for linux users as well!
+
+Most likely, GCC will already be installed on your system so see if you can run it by typing:
+`gcc` into your command line.
+
+If you do not have it installed, using your chosen package manager, you can install GCC with the following commands:
+
+```
+sudo apt update
+sudo apt install build-essential
+sudo apt-get install manpages-dev
+gcc --version
+```
 
 ***
 
