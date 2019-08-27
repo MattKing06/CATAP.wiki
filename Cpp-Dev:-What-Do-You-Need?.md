@@ -164,8 +164,79 @@ If you have any issues with the Boost.Python libraries building, check that your
 
 #### EPICS Base 3.14.12.5
 
+For Windows users, we will need to install a few tools to run the scripts for building EPICS base. Follow the instructions [here](https://epics.anl.gov/base/win32.php) to download the Strawberry Perl compiler (which comes with gcc and GNU-make which are also needed by EPICS base).
+
+After installing Perl, and additional tools, run the following commands in a command line window:
+```
+# FOR x64 bit LIBRARIES
+set EPICS_HOST_ARCH=windows-x64
+# FOR x32 bit LIBRARIES
+set EPICS_HOST_ARCH=win32-x86
+set PATH=C:\GNUMake\bin;C:\Strawberry\perl\bin;%PATH%
+# FOR x64 bit LIBRARIES
+"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64
+# FOR x32 bit LIBRARIES
+"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86
+```
+This will ensure that the correct environment variables (MSVC compiler version) has been set. Now you will be ready to build EPICS base:
+`cd C:\<directory-for-epics-source>`
+`make clean uninstall`
+`make`
+
+When building the x64-bit version of EPICS base, you will most likely run into some problems. One of the problems that appeared during our builds was with the SoftIOC Makefile.
+
+To fix the Makefile problem, simply copy and paste [this version](https://epics.anl.gov/viewvc/EPICS%20Repository/base/src/softIoc/Makefile?view=markup) into the source version of `src/softIOC/Makefile`
+
+Once saved, try and run `make` again.
+
+Once successfully built, you can check that the correct libraries have been constructed by looking for `Com.lib` and `ca.lib` in the directory `<epics-dir>\lib\windows-x64`(change last folder based on the version of EPICS base you have built).
+
+If you are struggling to build the EPICS base successfully, please talk to one of the CATAP developers for assistance.
+
 ***
 
 #### YAML C++ Library
+Installing the YAML C++ library is a good practice for using CMake to create a Visual Studio project, and then using Visual Studio to build a library.
+
+Start by cloning the source code for the YAML C++ library using git:
+```
+git clone https://github.com/jbeder/yaml-cpp.git C:\\yaml-cpp
+```
+Create a build directory in your C: drive, this is where the library will be built to:
+```
+mkdir C:\yaml-cpp-build
+```
+Now, open CMake, click the `Browse Source...` button and find `C:\yaml-cpp`
+
+Click the `Browse Build...` button and find `C:\yaml-cpp-build`
+
+Press Configure (choose generator Visual Studio 12 2013 Win64) and click `Finish` , wait, and then press Generate once configuration has completed.
+
+You can now open the yaml-cpp project in Visual Studio by clicking the `Open Project` button in the CMake GUI.
+
+You will be greeted with a selection of things to build in the window on the right-hand side:
+```
+ALL_BUILD
+format
+googletest_project
+etc.
+```
+You can see the configuration you are building (`Debug/Release`) in the top of the Visual Studio GUI. We will need to build the yaml-cpp libraries for both Debug and Release so it doesn't matter which one is chosen by default.
+
+Right-click on the `INSTALL` target, and click build.
+
+Change the configuration to Debug or Release, whichever one was not chosen when you opened Visual Studio.
+
+Right-click on the `INSTALL` target, and click build.
+
+You will receive warnings about building google-test, this doesn't matter, as long as our libraries have been built.
+
+Check the libraries have been built by opening the `C:\yaml-cpp-build` directory, going to the Debug folder and making sure that: `yaml-cpp.lib`,`libyaml-cppmdd.lib` are present.
+
+Now go to the Release folder, and make sure that `libyaml-cppmd.lib` is present.
+
+
+
+
 
 ***
