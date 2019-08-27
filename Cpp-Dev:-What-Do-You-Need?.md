@@ -1,16 +1,16 @@
 ### Tools
 To setup your local version of CATAP you will need to build our third-party libraries, and install the following tools:
-  - CMake 3.13.2 ([download installer here]())
-  - Python 3.6.7, comes with the option of Debug version and PythonLibs ([download installer here]())
-  - Visual Studio Community ([download installer here]())
-  - Git ([download installer here]())
+  - CMake 3.13.2 ([download installer here](https://github.com/Kitware/CMake/releases/tag/v3.13.2))
+  - Python 3.6.7, comes with the option of Debug version and PythonLibs ([download installer here]((https://www.python.org/downloads/release/python-367/))
+  - Visual Studio Community 2013 ([download installer (.msi) here](https://visualstudio.microsoft.com/vs/older-downloads/))
+  - Git ([download installer here](https://git-scm.com/download/win))
 ### Third-party Libraries
 You can find the sources and build tools for our third-party libraries below:
 
-  - Boost Libraries ([download .zip file here]())
-  - EPICS Base 3.14.12.5 ([download .zip file here]())
-  - YAML C++ Library ([git clone here]()) 
-  - Visual Studio Libraries [Windows users] ([download installer here]())
+  - Boost Libraries ([download .zip file here](https://www.boost.org/users/history/version_1_63_0.html))
+  - EPICS Base 3.14.12.5 ([download .zip file here](https://epics.anl.gov/download/base/baseR3.14.12.5.tar.gz))
+  - YAML C++ Library ([git clone here](https://github.com/jbeder/yaml-cpp)) 
+  - Visual Studio Libraries [Windows users] (comes packaged with Visual Studio Community)
   - GCC [Linux users]
 
 After you have downloaded the source files and build tools, follow the instructions below to compile the third-party libraries.
