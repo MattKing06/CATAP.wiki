@@ -147,12 +147,19 @@ bootstrap.bat --with-python3
 To build boost for Windows, run the following command:
  - for x64 bit libraries
 ```
-b2 -j4 toolset=msvc-12.0 address-model=64 architecture=x86 --build-type=complete stage --stagedir=stage/x64 
+b2 -j4 toolset=msvc-12.0 address-model=64 architecture=x86 --build-type=complete stage --stagedir=stage/x64
+b2 -j4 toolset=msvc-12.0 address-model=64 architecture=x86 --with-python --build-type=complete stage --stagedir=stage/x64 
 ```
  - for x32 bit libraries
 ```
-b2 -j4 toolset=msvc-12.0 address-model=32 architecture=x86 --build-type=complete stage --stagedir=stage/x32 
+b2 -j4 toolset=msvc-12.0 address-model=32 architecture=x86 --build-type=complete stage --stagedir=stage/x32
+b2 -j4 toolset=msvc-12.0 address-model=32 architecture=x86 --with-python --build-type=complete stage --stagedir=stage/x32 
 ```
+
+Again, this will take a while...
+
+If you have any issues with the Boost.Python libraries building, check that your Python version (x32/x64 bit) is the same as the boost version you are trying to build!
+
 ***
 
 #### EPICS Base 3.14.12.5
