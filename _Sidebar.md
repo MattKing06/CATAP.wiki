@@ -1,19 +1,19 @@
-[What is CATAP?](./What-is-CATAP%3F)
+[What is CATAP](./What-is-CATAP)
 
 [C++ Developers](./Cpp-Developers)
 
-[C++ Dev: Tools, Libraries, and Configurations](./Cpp-Dev:-Tools,-Libraries,-and-Configurations)
+[C++ Dev: Tools, Libraries, and Configurations](./Cpp-Dev-Tools-Libraries-and-Configurations)
 
-[C++ Dev: What Do You Need?](./Cpp-Dev:-What-Do-You-Need%3F)
+[C++ Dev: What Do You Need?](./Cpp-Dev-What-Do-You-Need)
 
-[C++ Dev: Setting up a development environment](./Cpp-Dev:-Setting-Up-a-Development-Environment)
+[C++ Dev: Setting up a development environment](./Cpp-Dev-Setting-Up-a-Development-Environment)
 
-[C++ Dev: Adding a New Hardware Class](./Cpp-Dev:-Adding-a-New-Hardware-Class)
+[C++ Dev: Adding a New Hardware Class](./Cpp-Dev-Adding-a-New-Hardware-Class)
 
 [Python Developers](./Python-Developers)
 
-[Python Dev: What Do You Need?](./Python-Dev:-What-Do-You-Need%3F)
+[Python Dev: What Do You Need?](./Python-Dev-What-Do-You-Need)
 
-[Python Dev: Tools, Libraries, and Configurations](./Python-Dev:-Tools,-Libraries,-and-Configurations)
+[Python Dev: Tools, Libraries, and Configurations](./Python-Dev-Tools-Libraries-and-Configurations)
 
-[Python Dev: Example Script for CATAP](./Python-Dev:-Example-Script-for-CATAP)
+[Python Dev: Example Script for CATAP](./Python-Dev-Example-Script-for-CATAP)
