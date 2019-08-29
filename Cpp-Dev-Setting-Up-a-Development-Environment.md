@@ -9,7 +9,7 @@ To build the project, you can clone the source repository from our [Github](http
 ```
 git clone https://github.com/MattKing06/CATAP.git CATAP
 ```
-![Git clone command in Git bash](images/git-clone-snap.png)
+[[images/git-clone-snap.png]]
 
 This will clone the repository onto your local PC into a folder called CATAP.
 
