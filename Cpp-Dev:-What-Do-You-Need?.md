@@ -35,6 +35,8 @@ If you wish to upgrade the default installation on Linux, instructions can be fo
 
 For Windows users, you can download the Python 3 installer [here](https://www.python.org/downloads/release/python-367/). Make sure you download the appropriate installer for your architechture (x64/x32-bit).
 
+You should install Python in your C: drive, and then make sure you add that path to your `PATH` System Environment Variable so that CMake can find it.
+
 For Linux users, to get Python 3.6.7, you will have to build from source
 ##### Download, configure, and build
 Follow the commands below to download, configure, and build Python 3.6.7 (this will take a while...)
@@ -64,6 +66,8 @@ Now you can run Python 3.6.7 from command line:
 #### Visual Studio Community & Libraries
 
 Once you have downloaded the Visual Studio Community 2013 (with update 5) installer, complete the wizard. The MSVC compiler, linker, and associated libraries should be packaged within the installation, so once the install is complete, you should be ready to move onto the next steps. 
+
+Make sure that you add the directory containing the compiler `C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\` to your `PATH` environment variable.
 
 ***
 
@@ -98,7 +102,7 @@ Linux users can install git using their chosen package manager, instructions to 
 
 #### Boost Libraries
 
-Installing the Boost libraries happens in two parts, configuring the build, and then finally the build itself. You can find the library source code for Boost 1.63.0 [here](https://www.boost.org/users/history/version_1_63_0.html).
+Installing the Boost libraries happens in two parts, configuring the build, and then finally the build itself. You can find the library source code for Boost 1.63.0 [here](https://www.boost.org/users/history/version_1_63_0.html). You should download this source directory to `C:\boost\`.
 
 ##### Configuring the build
 To configure Boost we must use the Bootstrap tool that comes with Boost. Open a command line in the directory of the boost source code you have just downloaded and type the following commands:
@@ -106,14 +110,12 @@ To configure Boost we must use the Bootstrap tool that comes with Boost. Open a 
 ```
 # change directory to Visual Studio installation directory
 cd C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC
-# run the batch script to set the appropriate enviroment variables
-vcvarsall.bat
 # if you only want 32-bit boost libraries, change directory, and run the batch script 
 cd bin
 vcvars32.bat
 # if you only want 64-bit boost libraries, change directory, and run the batch script
-cd amd64
-vcvars64.bat
+cd bin\x86_amd64
+vcvarsx86_amd64.bat
 ```
 
 now to configure Boost, using the same command line window:
@@ -147,8 +149,8 @@ bootstrap.bat --with-python3
 To build boost for Windows, run the following command:
  - for x64 bit libraries
 ```
-b2 -j4 toolset=msvc-12.0 address-model=64 architecture=x86 --build-type=complete stage --stagedir=stage/x64
-b2 -j4 toolset=msvc-12.0 address-model=64 architecture=x86 --with-python --build-type=complete stage --stagedir=stage/x64 
+b2 -j4 toolset=msvc-12.0 address-model=64 architecture=x86 --build-type=complete stage --stagedir=stage
+b2 -j4 toolset=msvc-12.0 address-model=64 architecture=x86 --with-python --build-type=complete stage --stagedir=stage
 ```
  - for x32 bit libraries
 ```
@@ -174,7 +176,7 @@ set EPICS_HOST_ARCH=windows-x64
 set EPICS_HOST_ARCH=win32-x86
 set PATH=C:\GNUMake\bin;C:\Strawberry\perl\bin;%PATH%
 # FOR x64 bit LIBRARIES
-"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64
+"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86_amd64
 # FOR x32 bit LIBRARIES
 "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86
 ```
