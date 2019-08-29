@@ -13,6 +13,7 @@ git clone https://github.com/MattKing06/CATAP.git CATAP
 
 This will clone the repository onto your local PC into a folder called CATAP.
 [[images/git-clone-complete-snap.PNG]]
+
 #### Configuring with CMake
 We will now set up an "out-of-source" build of CATAP, this keeps our source and build separate so we don't affect the source code by building it (adding .exes by mistake etc.). Follow the instructions below to set up your CATAP Visual Studio project:
 
