@@ -19,14 +19,21 @@ We will now set up an "out-of-source" build of CATAP, this keeps our source and 
 
 - Create an empty build directory called something like CATAP-build
 - Open CMake-gui
+
+[[images/cmake-gui-search.png]]
+
 - Set Source: CATAP
 - Set Build: CATAP-build
+
+[[images/cmake-source-and-build-set.PNG]]
 - Press Configure
 - Select Visual Studio 2012 64bit or Visual Studio 2012 generator depending on your build
 - Press Generate
 - Press Open Solution
 
 ### Project Layout
+
+[[images/visual-studio-project-layout.PNG]]
 
 ### Building CATAP Tests
 
