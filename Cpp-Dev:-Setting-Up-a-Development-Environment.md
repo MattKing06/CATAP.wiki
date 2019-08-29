@@ -3,12 +3,13 @@ The suggested development environment for CATAP development is Visual Studio Com
 ### Getting Started
 Hopefully you have installed and compiled the tools and libraries for CATAP development, if not, you can see how to do that [here](./Cpp-Dev:-Tools,-Libraries,-and-Configurations).
 
-##### Cloning
+#### Cloning
 
 To build the project, you can clone the source repository from our [Github](https://github.com/MattKing06/CATAP). To clone, type in the following command using Git Bash:
 ```
 git clone https://github.com/MattKing06/CATAP.git CATAP
 ```
+
 This will clone the repository onto your local PC into a folder called CATAP.
 
 #### Configuring with CMake
