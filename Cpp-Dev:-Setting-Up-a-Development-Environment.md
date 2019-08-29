@@ -3,15 +3,25 @@ The suggested development environment for CATAP development is Visual Studio Com
 ### Getting Started
 Hopefully you have installed and compiled the tools and libraries for CATAP development, if not, you can see how to do that [here](./Cpp-Dev:-Tools,-Libraries,-and-Configurations).
 
-- git clone CATAP
-- create an empty build directory
-- open cmake
-- source: catap repo location
-- build: empty build directory we made
-- Configure
-- select Visual Studio 2012 generator
-- Generate
-- Open Solution
+##### Cloning
+
+To build the project, you can clone the source repository from our [Github](https://github.com/MattKing06/CATAP). To clone, type in the following command using Git Bash:
+```
+git clone https://github.com/MattKing06/CATAP.git CATAP
+```
+This will clone the repository onto your local PC into a folder called CATAP.
+
+#### Configuring with CMake
+We will now set up an "out-of-source" build of CATAP, this keeps our source and build separate so we don't affect the source code by building it (adding .exes by mistake etc.). Follow the instructions below to set up your CATAP Visual Studio project:
+
+- Create an empty build directory called something like CATAP-build
+- Open CMake-gui
+- Set Source: CATAP
+- Set Build: CATAP-build
+- Press Configure
+- Select Visual Studio 2012 64bit or Visual Studio 2012 generator depending on your build
+- Press Generate
+- Press Open Solution
 
 ### Project Layout
 
