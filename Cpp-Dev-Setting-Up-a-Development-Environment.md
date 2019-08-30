@@ -79,9 +79,31 @@ To fix this:
 When built successfully, you will have an output that looks like this:
  [[images/catap-visual-studio-successful-build.PNG]]
 
+You may see warnings during the build that say `conversion from XXX to YYY, possible loss of data`. This warning is to do with building a x64-bit flavour of CATAP and should be ignored.
+
+Ultimately, if you get the successful build message at the end of your build ouput, you will have an executable test.
+
+### Running CATAP test
+
+Now you've built your test, running it is the best way to see if everything has worked as expected.
+
+To do this, open up a command line and navigate to the build directory (`CATAP-build`) and type the following commands:
+```
+cd testBin
+# If you have built in Debug
+cd Debug
+# If you have built in Release
+cd Release
+# For example, if you have built the HardwareTest package
+HardwareTest.exe
+```
+After running, you should get the message:
+
+
+
+
 ### Building CATAP for Python 3
 
 ### Running the Example Python Script
-
 
 ### Building CATAP Debug x64
