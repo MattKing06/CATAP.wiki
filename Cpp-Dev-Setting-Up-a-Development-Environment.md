@@ -77,7 +77,7 @@ To fix this:
 - Try and build the test package again.
 
 When built successfully, you will have an output that looks like this:
- 
+ [[images/catap-visual-studio-successful-build.PNG]]
 
 ### Building CATAP for Python 3
 
