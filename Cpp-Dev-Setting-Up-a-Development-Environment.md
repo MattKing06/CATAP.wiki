@@ -112,9 +112,17 @@ You may get the `error LNK1104: cannot open file 'python36.lib'` message again, 
 
 Once you get the successful build message, you can find the `CATAP.pyd` file in the `CATAP-build\PythonInterface\<Debug/Release>\` directory.
 
-You may also need to copy and paste the Boost Library `.dll` files (found in `boost\stage\lib\`) to the PythonInterface Debug/Release directory.
+You may also need to copy and paste the Boost Library `.dll` files (found in `boost\stage\lib\`) to the PythonInterface Debug/Release directory to run the example python script below.
 
 ### Running the Example Python Script
+
+The example script at the bottom of this section will demonstrate how to control basic aspects of the CATAP library.
+
+We start by setting up a HardwareFactory, setting it up, getting a MagnetFactory from it, and then setting/getting parameters using class variables, methods, and the Factory itself.
+
+To run the example script, follow these instructions:
+- Copy and paste the script below into a `.py` file (`catap_test_script.py`) in the `CATAP\<Debug/Release>` directory where `CATAP.pyd` is located.
+- run the command `python catap_test_script.py` to exectue the script.
 
 ```Python
 from CATAP import HardwareFactory
