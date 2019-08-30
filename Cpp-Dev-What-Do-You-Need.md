@@ -121,7 +121,7 @@ vcvarsx86_amd64.bat
 now to configure Boost, using the same command line window:
 ```
 # change directory back to the boost download folder
-cd C:\<where-you-installed-boost>\
+cd C:\boost\
 ```
 
 - Open the file `project-config.jam` and add/change the Python section to this:
@@ -166,7 +166,9 @@ If you have any issues with the Boost.Python libraries building, check that your
 
 #### EPICS Base 3.14.12.5
 
-For Windows users, we will need to install a few tools to run the scripts for building EPICS base. Follow the instructions [here](https://epics.anl.gov/base/win32.php) to download the Strawberry Perl compiler (which comes with gcc and GNU-make which are also needed by EPICS base). Download the [EPICS base 3.14.12.5]() source to `C:\epics\`.
+For Windows users, we will need to install a few tools to run the scripts for building EPICS base. Follow the instructions [here](https://epics.anl.gov/base/win32.php) to download the Strawberry Perl compiler (which comes with gcc and GNU-make which are also needed by EPICS base). Download the [EPICS base 3.14.12.5](https://epics.anl.gov/download/base/baseR3.14.12.5.tar.gz) source. 
+
+Find the tar.gz file and extract it using WinZip/7zip. this will produce a .tar file, which we will extract again to `C:\epics\`. The source should now be located in `C:\epics\base-3.14.12.5`
 
 After installing Perl, and additional tools, run the following commands in a command line window:
 ```
