@@ -28,6 +28,9 @@ We will now set up an "out-of-source" build of CATAP, this keeps our source and 
 [[images/cmake-source-and-build-set.PNG]]
 - Press Configure
 - Select Visual Studio 2012 64bit or Visual Studio 2012 generator depending on your build
+
+[[images/cmake-choosing-generator.png]]
+
 - Press Generate
 - Press Open Solution
 
