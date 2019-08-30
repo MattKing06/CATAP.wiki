@@ -35,7 +35,7 @@ If you wish to upgrade the default installation on Linux, instructions can be fo
 
 For Windows users, you can download the Python 3 installer [here](https://www.python.org/downloads/release/python-367/). Make sure you download the appropriate installer for your architechture (x64/x32-bit).
 
-You should install Python in your C: drive, and then make sure you add that path to your `PATH` System Environment Variable so that CMake can find it.
+You should install Python in your C: drive (`C:\Python36`), and then make sure you add that path to your `PATH` System Environment Variable so that CMake can find it.
 
 For Linux users, to get Python 3.6.7, you will have to build from source
 ##### Download, configure, and build
@@ -166,7 +166,7 @@ If you have any issues with the Boost.Python libraries building, check that your
 
 #### EPICS Base 3.14.12.5
 
-For Windows users, we will need to install a few tools to run the scripts for building EPICS base. Follow the instructions [here](https://epics.anl.gov/base/win32.php) to download the Strawberry Perl compiler (which comes with gcc and GNU-make which are also needed by EPICS base).
+For Windows users, we will need to install a few tools to run the scripts for building EPICS base. Follow the instructions [here](https://epics.anl.gov/base/win32.php) to download the Strawberry Perl compiler (which comes with gcc and GNU-make which are also needed by EPICS base). Download the [EPICS base 3.14.12.5]() source to `C:\epics\`.
 
 After installing Perl, and additional tools, run the following commands in a command line window:
 ```
@@ -191,7 +191,7 @@ To fix the Makefile problem, simply copy and paste [this version](https://epics.
 
 Once saved, try and run `make` again.
 
-Once successfully built, you can check that the correct libraries have been constructed by looking for `Com.lib` and `ca.lib` in the directory `<epics-dir>\lib\windows-x64`(change last folder based on the version of EPICS base you have built).
+Once successfully built, you can check that the correct libraries have been constructed by looking for `Com.lib` and `ca.lib` in the directory `<epics-dir>\lib\windows-x64`(change last folder based on the version of EPICS base you have built). Add `C:\epics\base-3.14.12.5\bin\<version>` and `C:\epics\base-3.14.12.5\lib\<version` to your system PATH environment variable.
 
 If you are struggling to build the EPICS base successfully, please talk to one of the CATAP developers for assistance.
 
@@ -202,7 +202,7 @@ Installing the YAML C++ library is a good practice for using CMake to create a V
 
 Start by cloning the source code for the YAML C++ library using git:
 ```
-git clone https://github.com/jbeder/yaml-cpp.git C:\\yaml-cpp
+git clone https://github.com/jbeder/yaml-cpp.git C:\yaml-cpp
 ```
 Create a build directory in your C: drive, this is where the library will be built to:
 ```
@@ -212,7 +212,7 @@ Now, open CMake, click the `Browse Source...` button and find `C:\yaml-cpp`
 
 Click the `Browse Build...` button and find `C:\yaml-cpp-build`
 
-Press Configure (choose generator Visual Studio 12 2013 Win64) and click `Finish` , wait, and then press Generate once configuration has completed.
+Press Configure (choose generator Visual Studio 12 2013 Win64 or Visual Studio 12 2013) and click `Finish` , wait, and then press Generate once configuration has completed.
 
 You can now open the yaml-cpp project in Visual Studio by clicking the `Open Project` button in the CMake GUI.
 
