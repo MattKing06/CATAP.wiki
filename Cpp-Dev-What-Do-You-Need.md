@@ -202,13 +202,13 @@ Installing the YAML C++ library is a good practice for using CMake to create a V
 
 Start by cloning the source code for the YAML C++ library using git:
 ```
-git clone https://github.com/jbeder/yaml-cpp.git C:\yaml-cpp
+git clone https://github.com/jbeder/yaml-cpp.git C:\yaml
 ```
 Create a build directory in your C: drive, this is where the library will be built to:
 ```
 mkdir C:\yaml-cpp-build
 ```
-Now, open CMake, click the `Browse Source...` button and find `C:\yaml-cpp`
+Now, open CMake, click the `Browse Source...` button and find `C:\yaml`
 
 Click the `Browse Build...` button and find `C:\yaml-cpp-build`
 
