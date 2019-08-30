@@ -217,19 +217,25 @@ Press Configure (choose generator Visual Studio 12 2013 Win64 or Visual Studio 1
 You can now open the yaml-cpp project in Visual Studio by clicking the `Open Project` button in the CMake GUI.
 
 You will be greeted with a selection of things to build in the window on the right-hand side:
-```
-ALL_BUILD
-format
-googletest_project
-etc.
-```
+
+[[images/yaml-cpp-visual-studio-layout.PNG]]
+
 You can see the configuration you are building (`Debug/Release`) in the top of the Visual Studio GUI. We will need to build the yaml-cpp libraries for both Debug and Release so it doesn't matter which one is chosen by default.
 
+[[images/yaml-cpp-config-select.PNG]]
+
 Right-click on the `INSTALL` target, and click build.
+
+[[images/yaml-cpp-build-install-target.PNG]]
 
 Change the configuration to Debug or Release, whichever one was not chosen when you opened Visual Studio.
 
+[[images/yaml-cpp-config-select.PNG]]
+
 Right-click on the `INSTALL` target, and click build.
+
+
+[[images/yaml-cpp-build-install-target.PNG]]
 
 You will receive warnings about building google-test, this doesn't matter, as long as our libraries have been built.
 
