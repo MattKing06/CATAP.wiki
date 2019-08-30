@@ -53,8 +53,31 @@ For example, building the Hardware package will compile `Hardware.cpp`, `Magnet.
 
 Building and running the CATAP tests is a good way to check you have installed the right libraries and setup the project correctly so that Visual Studio can access them.
 
+To build a test package, right-click on one, and select `Build..` 
 
+[[images/catap-visual-studio-build-test.png]]
 
+If you get an error saying `error LNK1104: cannot open file 'python36.lib'`:
+
+[[images/catap-visual-studio-python-36-lib-missing.PNG]]
+
+CMake has tried to give Visual Studio the debug python library `python36_d.lib`. 
+
+To fix this:
+- right-click on the package
+- select "Properties"
+1. Go to "Linker"
+2. Go to "Input"
+3. Click the drop-down menu on "Additional Dependencies" 
+4. choose `<Edit...>`
+
+[[images/catap-visual-studio-fix-python-lib-missing.png]]
+
+- Find `C:\Python36\libs\python36_d.lib` and change to `C:\Python36\libs\python36.lib`
+- Try and build the test package again.
+
+When built successfully, you will have an output that looks like this:
+ 
 
 ### Building CATAP for Python 3
 
