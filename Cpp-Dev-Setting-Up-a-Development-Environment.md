@@ -57,6 +57,8 @@ To build a test package, right-click on one, and select `Build..`
 
 [[images/catap-visual-studio-build-test.png]]
 
+##### Potential Errors
+
 If you get an error saying `error LNK1104: cannot open file 'python36.lib'`:
 
 [[images/catap-visual-studio-python-36-lib-missing.PNG]]
