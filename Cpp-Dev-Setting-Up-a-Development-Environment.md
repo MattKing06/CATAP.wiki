@@ -83,7 +83,7 @@ When built successfully, you will have an output that looks like this:
 
 You may see warnings during the build that say `conversion from XXX to YYY, possible loss of data`. This warning is to do with building a x64-bit flavour of CATAP and should be ignored.
 
-Ultimately, if you get the successful build message at the end of your build ouput, you will have an executable test.
+Ultimately, if you get the successful build message at the end of your build ouput, you should have an executable test.
 
 ### Running CATAP test
 
@@ -106,6 +106,110 @@ After running, you should get the message:
 
 ### Building CATAP for Python 3
 
+To create a Python library (.pyd) of CATAP, simply right-click the CATAP package in Visual Studio and select build.
+
+You may get the `error LNK1104: cannot open file 'python36.lib'` message again, just solve it as you did before and try to rebuild the package.
+
+Once you get the successful build message, you can find the `CATAP.pyd` file in the `CATAP-build\PythonInterface\<Debug/Release>\` directory.
+
+You may also need to copy and paste the Boost Library `.dll` files (found in `boost\stage\lib\`) to the PythonInterface Debug/Release directory.
+
 ### Running the Example Python Script
 
-### Building CATAP Debug x64
+```Python
+from CATAP import HardwareFactory
+from CATAP import STATE
+import os
+# SETTING EPICS ENVIRONMENT VARIABLES TO ACCESS VIRTUAL ACCELERATOR #
+os.environ["EPICS_CA_AUTO_ADDR_LIST"] = "NO"
+os.environ["EPICS_CA_ADDR_LIST"] = "192.168.83.246"
+os.environ["EPICS_CA_MAX_ARRAY_BYTES"] = "10000000"
+os.environ["EPICS_CA_SERVER_PORT"] = "6000"
+
+# Define VIRTUAL_EPICS True so we talk to Virtual Accelerator
+VIRTUAL_EPICS = True
+# Define Magnet PV names
+HCOR_PV = "VM-CLA-C2V-MAG-HCOR-01"
+VCOR_PV = "VM-CLA-C2V-MAG-VCOR-01"
+# Create HardwareFactory
+HF = HardwareFactory(VIRTUAL_EPICS)
+# Setup HardwareFactory
+HF.setup("Magnets", "nominal")
+# Fetch MagnetFactory from HardwareFactory
+MF = HF.getMagnetFactory()
+# Set Debug-messages On
+MF.logger.debugMessagesOn()
+
+# tying up some magnet objects from magnet factory
+test_hcor_mag = MF.getMagnet(HCOR_PV)
+test_vcor_mag = MF.getMagnet(VCOR_PV)
+
+# turning both magnets ON using magnet class variable
+test_hcor_mag.psu_state = STATE.ON
+test_vcor_mag.psu_state = STATE.ON
+
+# accessing the current from Magnet Factory
+MF.setCurrent(HCOR_PV, 10.0)
+MF.setCurrent(VCOR_PV, 10.0)
+input()
+print('current via name (HCOR):', MF.getCurrent(HCOR_PV))
+print('current via name (VCOR):', MF.getCurrent(VCOR_PV))
+
+# accessing the current from Magnet class method
+print('current via mag object method (HCOR):', test_hcor_mag.getCurrent())
+print('current via mag object method (VCOR):', test_vcor_mag.getCurrent())
+
+# accessing the current from the Magnet class variable
+print('RIcurrent via mag object variable (HCOR): ', test_hcor_mag.ri_current)
+print('RIcurrent via mag object variable (VCOR): ', test_vcor_mag.ri_current)
+
+# setting magnet current from magnet class variable:
+test_hcor_mag.current = 1
+print('current via mag object method (HCOR):', test_hcor_mag.current)
+
+# setting magnet current from Magnet Factory method:
+currents = MF.getCurrents([HCOR_PV, VCOR_PV])
+print('currents from name list: ', currents)
+
+# creating a dictionary of Magnet PVs and Currents to be set
+mag_and_current_dict = {"VM-CLA-C2V-MAG-HCOR-01":3.0, "VM-CLA-C2V-MAG-VCOR-01":3.0}
+
+# set currents using dictionary
+MF.setCurrents(mag_and_current_dict)
+
+# get current as a dictionary
+current_after = MF.getCurrents([HCOR_PV, VCOR_PV])
+print ('currents from name list after set: ', current_after)
+
+# get RI currents as a dictionary
+ri_current_after = MF.getRICurrents([HCOR_PV, VCOR_PV])
+print ('RI currents from name list after set: ', ri_current_after)
+
+# setting magnet current from magnet class method
+test_hcor_mag.setCurrent(1)
+print('current via mag object method (HCOR):', test_hcor_mag.getCurrent())
+
+# getting magnet PSU state from magnet class variable
+print('PSU STATE FOR HCOR: ', test_hcor_mag.psu_state)
+
+# setting magnet PSU state from magnet class variable
+test_hcor_mag.psu_state = STATE.OFF
+input()
+
+# getting magnet PSU state from magnet class variable
+print('PSU STATE FOR HCOR: ', test_hcor_mag.psu_state)
+
+# setting magnet PSU state from MagnetFactory method
+MF.turnOn(HCOR_PV)
+
+# getting magnet PSU state from magnet class variable
+print('PSU STATE FOR HCOR: ', test_hcor_mag.psu_state)
+
+# setting magnet PSU state from MagnetFactory method
+MF.turnOff([HCOR_PV, VCOR_PV])
+
+# getting magnet PSU state from magnet class variable
+print('PSU STATE FOR HCOR: ', test_hcor_mag.psu_state)
+print('PSU STATE FOR VCOR: ', test_vcor_mag.psu_state)
+
+```
