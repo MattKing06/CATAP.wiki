@@ -99,7 +99,7 @@ HardwareTest.exe
 ```
 After running, you should get the message:
 
-
+[[images/catap-run-hardware-test-success.PNG]]
 
 
 ### Building CATAP for Python 3
