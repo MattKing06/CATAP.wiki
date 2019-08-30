@@ -36,7 +36,18 @@ We will now set up an "out-of-source" build of CATAP, this keeps our source and 
 
 ### Project Layout
 
+The first time you open CATAP in Visual Studio, you will see the project layout on the right-hand side on the window. Each item in the list is called a package, and we can build them separately, or all together.
+
 [[images/visual-studio-project-layout.PNG]]
+
+##### Packages
+
+One thing to note is the two different types of packages we have. Since every source file we have should be tested, we create a separate package for each test; these are built as .exe files which allow us to run our tests from command line.
+
+The packages that do not end in test, are tied directly with the CATAP directory structure; building one of these packages will compile the source code within that directory.
+
+For example, building the Hardware package will compile `Hardware.cpp`, `Magnet.cpp`,..etc. as well as the packages that they depend on (EPICSInterface, ConfigReader, LoggingSystem).
+
 
 ### Building CATAP Tests
 
