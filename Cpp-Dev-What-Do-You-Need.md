@@ -183,19 +183,21 @@ set PATH=C:\GNUMake\bin;C:\Strawberry\perl\bin;%PATH%
 "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86
 ```
 This will ensure that the correct environment variables (MSVC compiler version) has been set. Now you will be ready to build EPICS base:
-`cd C:\<directory-for-epics-source>`
-`make clean uninstall`
-`make`
-
+```
+cd C:\<directory-for-epics-source>
+make clean uninstall
+make install
+```
 When building the x64-bit version of EPICS base, you will most likely run into some problems. One of the problems that appeared during our builds was with the SoftIOC Makefile.
 
 To fix the Makefile problem, simply copy and paste [this version](https://epics.anl.gov/viewvc/EPICS%20Repository/base/src/softIoc/Makefile?view=markup) into the source version of `src/softIOC/Makefile`
 
-Once saved, try and run `make` again.
+Once saved, try and run `make install` again.
 
 Once successfully built, you can check that the correct libraries have been constructed by looking for `Com.lib` and `ca.lib` in the directory `<epics-dir>\lib\windows-x64`(change last folder based on the version of EPICS base you have built). Add `C:\epics\base-3.14.12.5\bin\<version>` and `C:\epics\base-3.14.12.5\lib\<version` to your system PATH environment variable.
 
 If you are struggling to build the EPICS base successfully, please talk to one of the CATAP developers for assistance.
+Or search the [EPICS Tech-Talks Email list](https://epics.anl.gov/tech-talk/) for your error to see if they have a fix for it.
 
 ***
 
