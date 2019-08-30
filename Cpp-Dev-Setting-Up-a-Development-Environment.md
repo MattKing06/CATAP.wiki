@@ -51,6 +51,11 @@ For example, building the Hardware package will compile `Hardware.cpp`, `Magnet.
 
 ### Building CATAP Tests
 
+Building and running the CATAP tests is a good way to check you have installed the right libraries and setup the project correctly so that Visual Studio can access them.
+
+
+
+
 ### Building CATAP for Python 3
 
 ### Running the Example Python Script
