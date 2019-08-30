@@ -241,9 +241,11 @@ You will receive warnings about building google-test, this doesn't matter, as lo
 
 Check the libraries have been built by opening the `C:\yaml-cpp-build` directory, going to the Debug folder and making sure that: `yaml-cpp.lib`,`libyaml-cppmdd.lib` are present.
 
+[[images/yaml-cpp-debug-libraries.PNG]]
+
 Now go to the Release folder, and make sure that `libyaml-cppmd.lib` is present.
 
-
+[[images/yaml-cpp-release-libraries.PNG]]
 
 
 
