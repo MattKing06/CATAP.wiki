@@ -11,7 +11,7 @@
     * [C++ Dev: Setting up a development environment](./Cpp-Dev-Setting-Up-a-Development-Environment)
     * [C++ Dev: CATAP Class Design](./CATAP-Class-Design)
     * [C++ Dev: Adding a New Hardware Type](./Cpp-Dev-Adding-a-New-Hardware-Type)
-        * [Master Lattice YAML Files](./Adding-a-New-Hardware-Type-Master-Lattice-YAML-Files)
+        * [Master Lattice YAML Files](./Master-Lattice-YAML-Files)
 
 
 * [Python Developers](./Python-Developers)
