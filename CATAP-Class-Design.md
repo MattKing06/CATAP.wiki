@@ -13,3 +13,8 @@ Below are schematics that show the interactions between the above classes. The f
 
 [[images/catap-cpp-workflow-retrieve-parameter-map.PNG]]
 
+[HardwareFactory](https://github.com/MattKing06/CATAP/blob/master/Factories/source/HardwareFactory.cpp#L17) setup will take an argument to dictate which specific hardware we want to set up. The setup method for [MagnetFactory](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L82) is called with the `version` argument (for now this is not used, but would specify a version of the Master Lattice to read from).
+
+
+
+
