@@ -59,7 +59,7 @@ They are added to the parameter map [here](https://github.com/MattKing06/CATAP/b
 
 Every hardware type owns a map of [PVStructs](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Hardware.h#L32) (key = PV, value = PVStruct) because they inherit the variable from the Hardware class.
 
-A PVStruct is a holder for all of the information associated with an EPICS PV: 
+A [PVStruct](https://github.com/MattKing06/CATAP/blob/master/PV/include/PV.h) is a holder for all of the information associated with an EPICS PV: 
 - EVID (event ID, assigned by EPICS)
 - CHID (channel ID, assigned by EPICS)
 - fullPVName (e.g `CLA-C2V-MAG-HCOR-01`)
