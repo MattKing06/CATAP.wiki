@@ -61,6 +61,8 @@ An update function will take one argument, EPICS calls it an `event_handler_args
 
 In the case of a magnet, the `args.usr` is re-cast as a Magnet object. We can then use this to set a magnet member variable to the value of `args.dbr`. 
 
+It is often easier to use a method that takes the pvStruct and sets the updateFunction in an `if/else` block like [this](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L23)
+
 In the case of GETI, a Magnet will have a member variable `current` so the code looks like this:
 
 ##### Non-timestamped update
