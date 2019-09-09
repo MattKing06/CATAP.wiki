@@ -106,13 +106,13 @@ After running, you should get the message:
 
 ### Building CATAP for Python 3
 
-To create a Python library (.pyd) of CATAP, simply right-click the CATAP package in Visual Studio and select build.
+To create a Python library (.pyd) of CATAP, simply right-click the PythonInterface package in Visual Studio and select build.
 
 You may get the `error LNK1104: cannot open file 'python36.lib'` message again, just solve it as you did before and try to rebuild the package.
 
 Once you get the successful build message, you can find the `CATAP.pyd` file in the `CATAP-build\PythonInterface\<Debug/Release>\` directory.
 
-You may also need to copy and paste the Boost Library `.dll` files (found in `boost\stage\lib\`) to the PythonInterface Debug/Release directory to run the example python script below.
+You may also need to copy and paste the Boost Library `.dll` files (found in `boost\stage\lib\`) to the PythonInterface Debug/Release directory to run the example python script below. Alternatively, you can add the path to the Boost Library .dll files to your System PATH environment variable.
 
 ### Running the Example Python Script
 
