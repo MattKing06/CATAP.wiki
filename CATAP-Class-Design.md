@@ -29,7 +29,9 @@ Since we have passed the magnetMap (a member variable of MagnetFactory) to Confi
 
 Now that we have a full magnetMap, we can begin to use the [EPICSMagnetInterface](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L14) owned by the [Magnet](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L31) object to set up connections to the Magnet PVs.
 
-Every hardware type owns a map of PVStructs (key = PV, value = PVStruct). A PVStruct is a holder for all of the information associated with an EPICS PV: 
+Every hardware type owns a map of [PVStructs](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L33) (key = PV, value = PVStruct).
+
+A PVStruct is a holder for all of the information associated with an EPICS PV: 
 - EVID (event ID, assigned by EPICS)
 - CHID (channel ID, assigned by EPICS)
 - fullPVName (e.g `CLA-C2V-MAG-HCOR-01`)
@@ -41,4 +43,8 @@ Every hardware type owns a map of PVStructs (key = PV, value = PVStruct). A PVSt
 - updateFunction (function pointer used for monitor call-backs)
 - epicsTimeStamp (time stamp used by EPICS when PV is used for monitoring)
 - monitor (boolean dictating whether PV is monitor or not)
+
+In the setup method of MagnetFactory, we pass the PVStruct through to [EPICSMagnetInterface methods](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L100), which will allow us to set up the correct channels using EPICS.
+
+Since these methods will be used by all Hardware types, they are contained in the [EPICSInterface class](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSInterface.cpp#L18), which EPICSMagnetInterface inherits from; giving it access to these more general EPICS methods.
 
