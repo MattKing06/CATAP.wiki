@@ -10,7 +10,7 @@
 
 [C++ Dev: CATAP Class Design](./CATAP-Class-Design)
 
-[C++ Dev: Adding a New Hardware Class](./Cpp-Dev-Adding-a-New-Hardware-Class)
+[C++ Dev: Adding a New Hardware Type](./Cpp-Dev-Adding-a-New-Hardware-Type)
 
 [Python Developers](./Python-Developers)
 
