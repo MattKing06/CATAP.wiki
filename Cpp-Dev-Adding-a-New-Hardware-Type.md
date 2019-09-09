@@ -1,3 +1,7 @@
+Below are the classes which you will have to create to implement a new Hardware type
+
+### Master Lattice YAML file
+
 ### Hardware class
 #### Header
 #### Source
