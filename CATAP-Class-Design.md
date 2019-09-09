@@ -12,3 +12,4 @@ The following example will produce an interface for controlling a magnet. In thi
 Below are schematics that show the interactions between the above classes. The first step is to retreive a map of parameters from the Master Lattice YAML file ready to be used by the MagnetFactory class:
 
 [[images/catap-cpp-workflow-retrieve-parameter-map.PNG]]
+
