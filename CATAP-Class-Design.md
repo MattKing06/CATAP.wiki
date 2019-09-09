@@ -29,6 +29,34 @@ Since we have passed the magnetMap (a member variable of MagnetFactory) to Confi
 
 Now that we have a full magnetMap, we can begin to use the [EPICSMagnetInterface](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L14) owned by the [Magnet](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L31) object to set up connections to the Magnet PVs.
 
+The PV name and PV record values for each PVStruct should be located in the Master Lattice YAML file which looks like this:
+```YAML
+controls_information: 
+    PV: true
+    records: RILK,SETI,GETSETI,READI,SPOWER,RPOWER
+properties: 
+    machine_area: C2V
+    PSU: CLA-C2V-MAG-HVCOR-01
+    RI_tolerance: 0.01
+    degauss_tolerance: 0.1
+    degauss_values: "6.0,-6.0,4.0,-4.0,3.0,-3.0,2.0,-2.0,1.0,-1.0,0.0"
+    field_integral_coefficients: "0.139019971762932,0.00336644233663128"
+    hardware_type: Magnet
+    mag_rev_type: BIPOLAR
+    mag_set_max_wait_time: 45
+    mag_type: HCOR
+    magnetic_length: 137
+    manufacturer: Danfysik
+    measurement_data_location: "\\\\\\\\\\\\\\\\fed.cclrc.ac.uk\\\\Org\\\\NLab\\\\ASTeC\\\\Projects\\\\CLARA\\\\Magnets\\\\Front end\\\\Measurement\\\\Correctors"
+    name: CLA-C2V-MAG-HCOR-01
+    virtual_name: VM-CLA-C2V-MAG-HCOR-01
+    number_of_degauss_steps: 11
+    position: 6.536928145
+    serial_number: 13263
+```
+
+They are added to the parameter map [here](https://github.com/MattKing06/CATAP/blob/master/ConfigReader/include/ConfigReader.h#L81) which is used to construct the Hardware object. The PVStruct map is created in the Hardware object constuctor like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L28-L40)
+
 Every hardware type owns a map of [PVStructs](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L33) (key = PV, value = PVStruct).
 
 A PVStruct is a holder for all of the information associated with an EPICS PV: 
