@@ -37,7 +37,7 @@ A PVStruct is a holder for all of the information associated with an EPICS PV:
 - fullPVName (e.g `CLA-C2V-MAG-HCOR-01`)
 - pvRecord (e.g `READI`)
 - COUNT (assigned by EPICS)
-- MASK (assigned by EPICS)
+- MASK (currently assigned by factory, should be assigned by EPICS in future)
 - CHTYPE (channel type e.g DBR_DOUBLE)
 - MonitorCHTYPE (time-stamped version of channel type e.g DBR_TIME_DOUBLE)
 - updateFunction (function pointer used for monitor call-backs)
@@ -49,4 +49,34 @@ In the setup method of MagnetFactory, we pass the PVStruct through to [EPICSMagn
 Since these methods will be used by all Hardware types, they are contained in the [EPICSInterface class](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSInterface.cpp#L18), which EPICSMagnetInterface inherits from; giving it access to these more general EPICS methods.
 
 Again, becaused we are passing the PVStruct by reference, once they are setup by EPICSInterface, they can be accessed from the Magnet class using `getPVStructs()`. Allowing us to access the necessary PV information we need.
+
+#### Update functions
+
+When EPICSInterface creates a subscription for a PV, it needs two things: a Hardware object, and an updateFunction.
+The update function is what will be called when the value of the PV `CLA-C2V-MAG-HCOR-01:GETI` changes, and the Hardware object is the owner of the PVStruct you want EPICS to subscribe to.
+
+An update function will take one argument, EPICS calls it an `event_handler_args`, which contains 2 important things:
+- `args.usr` (the Hardware object you passed it in the `createSubscription` method)
+- `args.dbr` (the new value of the PV that you are subscribed to)
+
+In the case of a magnet, the `args.usr` is re-cast as a Magnet object. We can then use this to set a magnet member variable to the value of `args.dbr`. 
+
+In the case of GETI, a Magnet will have a member variable `current` so the code looks like this:
+
+##### Non-timestamped update
+```C++
+Magnet* recastMagnet = static_cast<Magnet*>(args.usr);
+//in-place cast from DBR_DOUBLE to double
+recastMagnet->setCurrent(*(double*)(args.dbr));
+
+```
+##### Timestamped update
+```C++
+Magnet* recastMagnet = static_cast<Magnet*>(args.usr);
+const struct dbr_time_double* pTD = (const struct dbr_time_double*)(args.dbr);
+//set time parameter of PVStruct to time-value from EPICS
+recastMagnet->pvStructs.at("GETSETI").time = pTD->stamp;
+//set current variable of Magnet to value from EPICS
+recastMagnet->setCurrent(pTD->value);
+```
 
