@@ -30,9 +30,37 @@ Note that there are two parts to this file: `controls_information` and `properti
 two parts and what they are used for in CATAP.
 
 #### Controls Information
-In the `controls_information` part of the YAML file we have `PV` and `records`. `PV` is boolean field that essentially  tells us whether the hardware should connect to an EPICS PV. If `PV` is true, then the ConfigReader class will use the `name` or `virtual_name` field entry as the PV name
-#### Properties
+In the `controls_information` part of the YAML file we have `PV` and `records`. `PV` is boolean field that essentially  tells us whether the hardware should connect to an EPICS PV. If `PV` is true, then the ConfigReader class will use the `name` or `virtual_name` field entry as the PV name.
 
+`records` is a string field which lists the PV records that will be used when setting/getting/monitoring values from EPICS (the bit after the ":" in <PV-NAME>:<RECORD>). These will be split by comma in [Hardware](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L28-L40) to create a pvStruct for each record.
+  
+#### Properties
+In the `properties` part of the YAML file we have all of the other necessary information for the piece of hardware. These fields are used by other processes (Simulations, Databases, etc.) that CATAP is not concerned with. They represent offline information that should still be defined in your hardware class, but not to be manipulated via CATAP. The only fields that CATAP uses directly are `name`, `virutal_name`, and `hardware_type`.
+
+#### Hardware YAML Templates
+Each piece of hardware should also have a template file that contains mandatory fields which must be defined in all YAML files of that type. For example, the template for Magnets is in a file called `Magnet.yaml` which looks like this:
+```YAML
+controls_information:
+    PV: true, false
+    records: RILK,READI,SETI,GETSETI,SPOWER,RPOWER
+properties:
+    machine_area: UNDEFINED
+    hardware_type: Magnet
+    name: UNDEFINED
+    position: UNDEFINED
+    manufacturer: UNDEFINED
+    serial_number: UNDEFINED
+    mag_type: HCOR,VCOR,DIP,QUAD,SOL,BSOL
+    mag_rev_type: BIPOLAR,NR
+    RI_tolerance: UNDEFINED
+    number_of_degauss_steps: UNDEFINED 
+    degauss_values: UNDEFINED
+    degauss_tolerance: UNDEFINED
+    mag_set_max_wait_time: UNDEFINED
+    field_integral_coefficients: UNDEFINED
+    magnetic_length: UNDEFINED
+    PSU: UNDEFINED
+```
 ### Hardware class
 #### Header
 #### Source
