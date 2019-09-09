@@ -11,6 +11,8 @@ The following example will produce an interface for controlling a magnet. In thi
 
 Below are schematics that show the interactions between the above classes. The first step is to retreive a map of parameters from the Master Lattice YAML file ready to be used by the MagnetFactory class:
 
+#### Retrieving Master Lattice parameters to construct Magnet
+
 [[images/catap-cpp-workflow-retrieve-parameter-map.PNG]]
 
 [HardwareFactory](https://github.com/MattKing06/CATAP/blob/master/Factories/source/HardwareFactory.cpp#L17) setup will take an argument to dictate which specific hardware we want to set up. The setup method for [MagnetFactory](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L82) is called with the `version` argument (for now this is not used, but would specify a version of the Master Lattice to read from).
@@ -21,6 +23,9 @@ This is done by [passing a magnetMap](https://github.com/MattKing06/CATAP/blob/m
 
 Since we have passed the magnetMap (a member variable of MagnetFactory) to ConfigReader by reference, the magnet objects that are created in ConfigReader can now be used by MagnetFactory; which will now [set up their connections to EPICS](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L97).
 
+#### Setting up EPICS connections for Magnets
+
+[[images/catap-cpp-workflow-setting-up-epics-connections.PNG]]
 
 
 
