@@ -48,3 +48,5 @@ In the setup method of MagnetFactory, we pass the PVStruct through to [EPICSMagn
 
 Since these methods will be used by all Hardware types, they are contained in the [EPICSInterface class](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSInterface.cpp#L18), which EPICSMagnetInterface inherits from; giving it access to these more general EPICS methods.
 
+Again, becaused we are passing the PVStruct by reference, once they are setup by EPICSInterface, they can be accessed from the Magnet class using `getPVStructs()`. Allowing us to access the necessary PV information we need.
+
