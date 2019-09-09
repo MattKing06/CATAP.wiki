@@ -57,7 +57,7 @@ properties:
 
 They are added to the parameter map [here](https://github.com/MattKing06/CATAP/blob/master/ConfigReader/include/ConfigReader.h#L81) which is used to construct the Hardware object. The PVStruct map is created in the Hardware object constuctor like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L28-L40)
 
-Every hardware type owns a map of [PVStructs](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L33) (key = PV, value = PVStruct).
+Every hardware type owns a map of [PVStructs](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Hardware.h#L32) (key = PV, value = PVStruct) because they inherit the variable from the Hardware class.
 
 A PVStruct is a holder for all of the information associated with an EPICS PV: 
 - EVID (event ID, assigned by EPICS)
