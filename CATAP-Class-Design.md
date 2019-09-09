@@ -15,7 +15,11 @@ Below are schematics that show the interactions between the above classes. The f
 
 [HardwareFactory](https://github.com/MattKing06/CATAP/blob/master/Factories/source/HardwareFactory.cpp#L17) setup will take an argument to dictate which specific hardware we want to set up. The setup method for [MagnetFactory](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L82) is called with the `version` argument (for now this is not used, but would specify a version of the Master Lattice to read from).
 
-MagnetFactory is concerned with retreiving parameters from the Master Lattice and using them to construct a [Magnet](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L14) object. This is done by [passing a magnetMap](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L59) (key = Magnet PV, value = Magnet object) to the ConfigReader class where the Magnet object is created and inserted into the magnetMap (see ConfigReader method [here](https://github.com/MattKing06/CATAP/blob/master/ConfigReader/include/ConfigReader.h#L62)). Since we have passed the magnetMap (a member variable of MagnetFactory) to ConfigReader by reference, the magnet objects that are created in ConfigReader can now be used by MagnetFactory; which will now [set up their connections to EPICS](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L97).
+MagnetFactory is concerned with retreiving parameters from the Master Lattice and using them to construct a [Magnet](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L14) object. 
+
+This is done by [passing a magnetMap](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L59) (key = Magnet PV, value = Magnet object) to the ConfigReader class where the Magnet object is created and inserted into the magnetMap (see ConfigReader method [here](https://github.com/MattKing06/CATAP/blob/master/ConfigReader/include/ConfigReader.h#L62)). 
+
+Since we have passed the magnetMap (a member variable of MagnetFactory) to ConfigReader by reference, the magnet objects that are created in ConfigReader can now be used by MagnetFactory; which will now [set up their connections to EPICS](https://github.com/MattKing06/CATAP/blob/master/Factories/source/MagnetFactory.cpp#L97).
 
 
 
