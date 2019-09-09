@@ -8,6 +8,8 @@
 
 [C++ Dev: Setting up a development environment](./Cpp-Dev-Setting-Up-a-Development-Environment)
 
+[C++ Dev: CATAP Class Design](./CATAP-Class-Design)
+
 [C++ Dev: Adding a New Hardware Class](./Cpp-Dev-Adding-a-New-Hardware-Class)
 
 [Python Developers](./Python-Developers)
