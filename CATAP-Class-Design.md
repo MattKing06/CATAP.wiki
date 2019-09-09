@@ -81,7 +81,7 @@ Again, becaused we are passing the PVStruct by reference, once they are setup by
 #### Update functions
 
 When EPICSInterface creates a subscription for a PV, it needs two things: a Hardware object, and an updateFunction.
-The update function is what will be called when the value of the PV `CLA-C2V-MAG-HCOR-01:GETI` changes, and the Hardware object is the owner of the PVStruct you want EPICS to subscribe to.
+The update function is what will be called when the value of the PV e.g `CLA-C2V-MAG-HCOR-01:GETI` changes, and the Hardware object is the owner of the PVStruct you want EPICS to subscribe to.
 
 An update function will take one argument, EPICS calls it an `event_handler_args`, which contains 2 important things:
 - `args.usr` (the Hardware object you passed it in the `createSubscription` method)
