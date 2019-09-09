@@ -67,6 +67,7 @@ In the case of GETI, a Magnet will have a member variable `current` so the code 
 
 ##### Non-timestamped update
 ```C++
+/** IN EPICSMagnetInterface->updateCurrent **/
 Magnet* recastMagnet = static_cast<Magnet*>(args.usr);
 //in-place cast from DBR_DOUBLE to double
 recastMagnet->setCurrent(*(double*)(args.dbr));
@@ -74,6 +75,7 @@ recastMagnet->setCurrent(*(double*)(args.dbr));
 ```
 ##### Timestamped update
 ```C++
+/** IN EPICSMagnetInterface->updateCurrent **/
 Magnet* recastMagnet = static_cast<Magnet*>(args.usr);
 const struct dbr_time_double* pTD = (const struct dbr_time_double*)(args.dbr);
 //set time parameter of PVStruct to time-value from EPICS
