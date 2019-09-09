@@ -12,7 +12,10 @@
     * [C++ Dev: CATAP Class Design](./CATAP-Class-Design)
     * [C++ Dev: Adding a New Hardware Type](./Cpp-Dev-Adding-a-New-Hardware-Type)
         * [Master Lattice YAML Files](./Master-Lattice-YAML-Files)
-
+        * [Hardware Class](./Hardware-Class)
+        * [EPICS Interface](./EPICS-Interface)
+        * [Factory](./Factory)
+        * [Python Exposure](./Python-Exposure)
 
 * [Python Developers](./Python-Developers)
     * [Python Dev: What Do You Need?](./Python-Dev-What-Do-You-Need)
