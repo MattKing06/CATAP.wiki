@@ -29,7 +29,7 @@ Since we have passed the magnetMap (a member variable of MagnetFactory) to Confi
 
 Now that we have a full magnetMap, we can begin to use the [EPICSMagnetInterface](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L14) owned by the [Magnet](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L31) object to set up connections to the Magnet PVs.
 
-The PV name and PV record values for each PVStruct should be located in the Master Lattice YAML file which looks like this:
+The PV name and PV record values for each [PVStruct](https://github.com/MattKing06/CATAP/blob/master/PV/include/PV.h) should be located in the Master Lattice YAML file which looks like this:
 ```YAML
 controls_information: 
     PV: true
