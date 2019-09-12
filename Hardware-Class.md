@@ -1,5 +1,5 @@
 For the ConfigReader to construct the hardware object from its Master Lattice YAML file, we must first define the Hardware object itself. 
-### Header
+## Header
 We start by defining the member variables and functions for the hardware object in a header file. The example of the Magnet hardware object header can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Magnet.h).
 
 ##### Inheritance
@@ -31,7 +31,7 @@ More information on Boost shared pointers can be found [here](https://www.boost.
 3. The EPICSInterface variable in the hardware object is an EPICSInterface that is specific to that object. It will contain the methods necessary to interact with the PVs associated with that hardware object. 
 For example, a magnet object has a [EPICSMagnetInterface](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp) that presents the functions to call when interacting with EPICS PVs for a Magnet i.e. [updateCurrent](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L44-L74), and [setNewCurrent](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L163-L168).
 
-### Source
+## Source
 
 The source (.cpp) file for your hardware object will describe how the object itself is constructed and what the member functions actually do. For the majority of hardware objects, the source will describe the getter, setter, and EPICS setter methods defined in the header.
 
@@ -72,4 +72,17 @@ void setEPICSCurrent(const double& value)
   // pass the value and pvStruct to EPICSInterface to set the PV value.
   epicsInterface->setNewCurrent(value, setIPVStruct);
 }
+```
+
+## Test
+
+Unit tests are a vital part of any codebase, they help ensure that any new changes do not cause unforeseen side-effects in functionality. CATAP uses the Boost Unit Test framework to conduct unit tests on all of the classes created. Unit tests for your new hardware object are mandatory, and must contain at least one test case (even if it seems like a trivial test!).
+
+###### Example Unit Test
+
+For this example, we will write a test case that constructs a hardware object and then checks that the member variables have been assigned the expected values. See the unit test code block below:
+
+```C++
+#define BOOST_
+
 ```
