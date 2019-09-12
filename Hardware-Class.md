@@ -2,13 +2,13 @@ For the ConfigReader to construct the hardware object from its Master Lattice YA
 ## Header
 We start by defining the member variables and functions for the hardware object in a header file. The example of the Magnet hardware object header can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Magnet.h).
 
-##### Inheritance
+#### Inheritance
 
 Every hardware object that is created should be a child of the general [Hardware class](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Hardware.h). The general hardware class allows us to define functions and variables that are used by all the hardware objects that are created.
 
 For example, every hardware object will have the variables `hardwareType`, `hardwareName`, `machineArea`, and a map of `PVStructs`. The values of these variables are set in the [Hardware constructor](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L9-L42), which will be called by the constructor of your hardware object automatically upon construction, like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L15).
 
-##### Member variables and Functions
+#### Member variables and Functions
 As you can see in the magnet example, the member variables of the class can be split into two groups which we will call offline and online. 
 
 Offline variables are those that are defined in the `properties` section of the Master Lattice YAML file. They cannot be changed via the hardware class and are accessed using getter methods i.e. `getMagneticLength()`.
@@ -19,7 +19,7 @@ For the Magnet class, the Online variables are: `current`, `psuState`, `RICurren
 
 For this, a distinction has been made in the method names; `setCurrent` will set the magnet's current variable, and `setEPICSCurrent` will perform a `caput` to the magnet's `SETI` PV on the controls system. Which in turn will update the magnet's current variable as well.
 
-##### EPICS Interface 
+#### EPICS Interface 
 
 One of the member variables of the hardware object is an interface to EPICS. The details of this will be covered in more detail in the [EPICS Interface](./EPICS-Interface) section of the documentation but there are few things worth noting here first.
 
@@ -35,7 +35,7 @@ For example, a magnet object has a [EPICSMagnetInterface](https://github.com/Mat
 
 The source (.cpp) file for your hardware object will describe how the object itself is constructed and what the member functions actually do. For the majority of hardware objects, the source will describe the getter, setter, and EPICS setter methods defined in the header.
 
-##### Constructor
+#### Constructor
 
 The constructor will take two arguements: `paramsMap` and `isVirtual`. 
 
@@ -47,7 +47,7 @@ From the `paramsMap`, the constructor can set the values for all of the member v
 
 `isVirtual` is a boolean value that dictates whether the object should use Virtual EPICS PV names for the virtual VELA-CLARA accelerator, or the EPICS PV names from the real VELA-CLARA controls system.
 
-##### Getter, Setter, and EPICS setter Methods
+#### Getter, Setter, and EPICS setter Methods
 
 Getter methods: _return the variable_ 
 ```C++
@@ -84,7 +84,7 @@ A unit test should only be concerned with the class it is testing. For example, 
 
 Instead, you should create a `testParamMap` that contains the key and value pairs you want to use, and pass them directly to the hardware object constructor.
 
-###### Example Unit Test
+#### Example Unit Test
 
 For this example, we will write a test case that constructs a hardware object and then checks that the member variables have been assigned the expected values. See the unit test code block below:
 
