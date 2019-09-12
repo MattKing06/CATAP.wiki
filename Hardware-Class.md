@@ -121,3 +121,30 @@ BOOST_AUTO_TEST_CASE(create_empty_magnet_test)
 // tell compiler that test suite related code is over.
 BOOST_AUTO_TEST_SUITE_END()
 ```
+
+## CMakeLists
+The CMakeLists for Hardware objects can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/CMakeLists.txt). When you add a new hardware object, simply add the names of the files you have created (source, header, and test) to the following section of the `CMakelists.txt` like so:
+
+```CMake
+message( "Processing Hardware source files...")
+set( SOURCE_FILES
+    source/Hardware.cpp
+    source/Magnet.cpp
+    source/YourNewHardwareObject.cpp
+)
+
+set( INCLUDE_FILES
+    include/Hardware.h
+    include/Magnet.h
+    include/YourNewHardwareObject.h
+)
+
+set( TEST_FILES
+	HardwareTest.cpp
+	MagnetTest.cpp
+        YourNewHardwareObjectTest.cpp
+	)
+
+```
+
+This will allow CMake to package your new hardware object code into the Hardware package ready for compilation.
