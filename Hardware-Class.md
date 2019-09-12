@@ -46,3 +46,28 @@ From the `paramsMap`, the constructor can set the values for all of the member v
 `paramsMap` is also passed as an arugment to the parent constructor(general Hardware class) where it is used to construct the map of PVStructs, set the hardware name, type, and machine area; like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L9-L42).
 
 `isVirtual` is a boolean value that dictates whether the object should use Virtual EPICS PV names for the virtual VELA-CLARA accelerator, or the EPICS PV names from the real VELA-CLARA controls system.
+
+##### Getter, Setter, and EPICS setter Methods
+
+_Getter methods_: return the variable 
+```C++
+double getCurrent()
+{ return current; }
+```
+
+_Setter methods_: takes an argument to set the variable to and returns nothing
+```C++
+void setCurrent(const double& value)
+{ current = value; }
+```
+
+_EPICS setter methods_: takes an argument to set EPICS PV to using the EPICS Interface and returns nothing
+```C++
+void setEPICSCurrent(const double& value)
+{ 
+  // find the PVSturct associated with the PV you want to set.
+  pvStruct setIPVStruct = pvStructs.at("SETI").second;
+  // pass the value and pvStruct to EPICSInterface to set the PV value.
+  epicsInterface->setNewCurrent(value, setIPVStruct);
+}
+```
