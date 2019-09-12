@@ -147,4 +147,4 @@ set( TEST_FILES
 
 ```
 
-This will allow CMake to package your new hardware object code into the Hardware package ready for compilation.
+This will allow CMake to package your new hardware object code into the Hardware package ready for compilation. You will then have to Configure and Generate (using the CMake GUI) to generate your new Visual Studio solution. Instructions for this can be found in the CMake sections of [this page](https://github.com/MattKing06/CATAP/wiki/Cpp-Dev-Setting-Up-a-Development-Environment)
