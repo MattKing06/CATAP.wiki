@@ -76,7 +76,13 @@ void setEPICSCurrent(const double& value)
 
 ## Test
 
-Unit tests are a vital part of any codebase, they help ensure that any new changes do not cause unforeseen side-effects in functionality. CATAP uses the Boost Unit Test framework to conduct unit tests on all of the classes created. Unit tests for your new hardware object are mandatory, and must contain at least one test case (even if it seems like a trivial test!).
+Unit tests are a vital part of any codebase, they help ensure that any new changes do not cause unforeseen side-effects in functionality.
+
+CATAP uses the Boost Unit Test framework to conduct unit tests on all of the classes created. Unit tests for your new hardware object are mandatory, and must contain at least one test case (even if it seems like a trivial test!).
+
+A unit test should only be concerned with the class it is testing. For example, if you are writing a test for your hardware class, it would not be recommended to use the ConfigReader class directly to read in the Master Lattice YAML file. 
+
+Instead, you should create a `testParamMap` that contains the key and value pairs you want to use, and pass them directly to the hardware object constructor.
 
 ###### Example Unit Test
 
