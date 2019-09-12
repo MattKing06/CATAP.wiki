@@ -37,7 +37,9 @@ The source (.cpp) file for your hardware object will describe how the object its
 
 ##### Constructor
 
-The constructor will take two arguements: `paramsMap` and `isVirtual`. The `paramsMap` is a map (key = parameter name, value = parameter value) that contains the parameters gathered from the Master Lattice YAML file
+The constructor will take two arguements: `paramsMap` and `isVirtual`. 
+
+The `paramsMap` is a map (key = parameter name, value = parameter value) that contains the parameters gathered from the Master Lattice YAML file
 
 From the `paramsMap`, the constructor can set the values for all of the member variables defined in the hardware object like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L14-L40).
 
