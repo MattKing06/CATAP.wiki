@@ -67,6 +67,8 @@ void setEPICSCurrent(const double& value)
 { 
   // find the PVStruct associated with the PV you want to set.
   pvStruct setIPVStruct = pvStructs.at("SETI").second;
+  //.first will return the PV record name (i.e. "SETI")
+  //.second will return the PV struct itself
   // pass the value and pvStruct to EPICSInterface to set the PV value.
   epicsInterface->setNewCurrent(value, setIPVStruct);
 }
