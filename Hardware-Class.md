@@ -126,6 +126,7 @@ BOOST_AUTO_TEST_SUITE_END()
 The CMakeLists for Hardware objects can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/CMakeLists.txt). When you add a new hardware object, simply add the names of the files you have created (source, header, and test) to the following section of the `CMakelists.txt` like so:
 
 ```CMake
+# in Hardware/CMakeLists.txt #
 message( "Processing Hardware source files...")
 set( SOURCE_FILES
     source/Hardware.cpp
@@ -145,6 +146,7 @@ set( TEST_FILES
         YourNewHardwareObjectTest.cpp
 	)
 
+# rest of CMakeLists.txt
 ```
 
 This will allow CMake to package your new hardware object code into the Hardware package ready for compilation. You will then have to Configure and Generate (using the CMake GUI) to generate your new Visual Studio solution. Instructions for this can be found in the CMake sections of [this page](https://github.com/MattKing06/CATAP/wiki/Cpp-Dev-Setting-Up-a-Development-Environment)
