@@ -4,7 +4,7 @@ We start by defining the member variables and functions for the hardware object 
 
 ##### Inheritance
 
-Every hardware object that is created should be a child of the general [Hardware class](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Hardware.h). The general hardware class allows us to define functions and variables that are used by all hardware object created.
+Every hardware object that is created should be a child of the general [Hardware class](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Hardware.h). The general hardware class allows us to define functions and variables that are used by all the hardware objects that are created.
 
 For example, every hardware object will have the variables `hardwareType`, `hardwareName`, `machineArea`, and a map of `PVStructs`. The values of these variables are set in the [Hardware constructor](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L9-L42), which will be called by the constructor of your hardware object automatically upon construction, like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L15).
 
@@ -15,7 +15,7 @@ Offline variables are those that are defined in the `properties` section of the 
 
 Online variables are associated with the PVs that exist in the `controls_information` section of the Master Lattice YAML file. These variables are changed by the EPICSInterface using setter methods and can be accessed again using getter methods. 
 
-For the Magnet class, the Online variables are: `current`, `psuState`, `RICurrent`, and `ilkState`. Additionally, we can set values on EPICS using `caput` calls from the EPICSInterface. 
+For the Magnet class, the Online variables are: `current`, `psuState`, `RICurrent`, and `ilkState`. Additionally, we can set values for EPICS PVs using `caput` calls from the EPICSInterface. 
 
 For this, a distinction has been made in the method names; `setCurrent` will set the magnet's current variable, and `setEPICSCurrent` will perform a `caput` to the magnet's `SETI` PV on the controls system. Which in turn will update the magnet's current variable as well.
 
@@ -24,10 +24,10 @@ For this, a distinction has been made in the method names; `setCurrent` will set
 One of the member variables of the hardware object is an interface to EPICS. The details of this will be covered in more detail in the [EPICS Interface](./EPICS-Interface) section of the documentation but there are few things worth noting here first.
 
 1. The EPICSInterface is wrapped up in something called a `shared_pointer`. This simply allows us to keep the EPICSInterface variable alive for as long as the hardware object is alive, and it will be destroyed when the hardware object is destroyed as well. See the EPICSInterface for the Magnet class [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L31).
-
 More information on Boost shared pointers can be found [here](https://www.boost.org/doc/libs/1_64_0/libs/smart_ptr/shared_ptr.htm)
 
 2. The EPICSInterface is used directly by the hardware object to call `caput` which will set the values of PVs. You can find these uses in methods with names like `setEPICSValue`; such as [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L93-L106).
 
-3. 
+3. The EPICSInterface variable in the hardware object is an EPICSInterface that is specific to that object. It will contain the methods necessary to interact with the PVs associated with that hardware object. 
+For example, a magnet object has a [EPICSMagnetInterface](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp) that presents the functions to call when interacting with EPICS PVs for a Magnet i.e. [updateCurrent](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L44-L74), and [setNewCurrent](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L163-L168).
 
