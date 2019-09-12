@@ -59,3 +59,7 @@ properties:
     magnetic_length: UNDEFINED
     PSU: UNDEFINED
 ```
+The fields in the specific hardware file will be cross-checked with the template file to check that they exist [here](https://github.com/MattKing06/CATAP/blob/master/ConfigReader/source/ConfigReader.cpp#L90-L108).
+
+#### Filling the Hardware Map
+Finally, the parameter map is used to construct the hardware object [here](https://github.com/MattKing06/CATAP/blob/master/ConfigReader/include/ConfigReader.h#L81-L88). Once the hardware object has been constructed, it is placed into the hardware map (passed by reference to ConfigReader function).
