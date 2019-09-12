@@ -83,6 +83,35 @@ Unit tests are a vital part of any codebase, they help ensure that any new chang
 For this example, we will write a test case that constructs a hardware object and then checks that the member variables have been assigned the expected values. See the unit test code block below:
 
 ```C++
-#define BOOST_
+// tell the compiler that we want to create a test
+#define BOOST_TEST_MODULE MagnetTest
 
+//Boost includes
+#include <boost/bind.hpp>
+#include <boost/test/parameterized_test.hpp>
+#include <boost/test/included/unit_test.hpp>
+
+//Standard library includes
+#include <iostream>
+#include <map>
+#include <string>
+
+//CATAP includes
+#include <Magnet.h>
+
+//Begin Test Suite
+BOOST_AUTO_TEST_SUITE(MagnetTestSuite)
+
+// This test calls default constructor and checks that 
+// hardwareName is empty, and that pvStructs are empty.
+BOOST_AUTO_TEST_CASE(create_empty_magnet_test)
+{
+  Magnet testMagnet = Magnet();
+  BOOST_CHECK_EQUAL(testMagnet.getHardwareName().c_str(), "");
+  std::map<std::string, pvStruct> testPVStructMap = testMagnet.getPVStructs();
+  BOOST_CHECK_EQUAL(testPVStructMap.empty(), true);
+}
+
+// tell compiler that test suite related code is over.
+BOOST_AUTO_TEST_SUITE_END()
 ```
