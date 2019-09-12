@@ -102,7 +102,7 @@ For this example, we will write a test case that constructs a hardware object an
 //Begin Test Suite
 BOOST_AUTO_TEST_SUITE(MagnetTestSuite)
 
-// This test calls default constructor and checks that 
+// This test case calls default constructor and checks that 
 // hardwareName is empty, and that pvStructs are empty.
 BOOST_AUTO_TEST_CASE(create_empty_magnet_test)
 {
