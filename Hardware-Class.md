@@ -49,23 +49,23 @@ From the `paramsMap`, the constructor can set the values for all of the member v
 
 ##### Getter, Setter, and EPICS setter Methods
 
-_Getter methods_: return the variable 
+Getter methods: _return the variable_ 
 ```C++
 double getCurrent()
 { return current; }
 ```
 
-_Setter methods_: takes an argument to set the variable to and returns nothing
+Setter methods: _takes an argument to set the variable to and returns nothing_
 ```C++
 void setCurrent(const double& value)
 { current = value; }
 ```
 
-_EPICS setter methods_: takes an argument to set EPICS PV to using the EPICS Interface and returns nothing
+EPICS setter methods: _takes an argument to set EPICS PV to using the EPICS Interface and returns nothing_
 ```C++
 void setEPICSCurrent(const double& value)
 { 
-  // find the PVSturct associated with the PV you want to set.
+  // find the PVStruct associated with the PV you want to set.
   pvStruct setIPVStruct = pvStructs.at("SETI").second;
   // pass the value and pvStruct to EPICSInterface to set the PV value.
   epicsInterface->setNewCurrent(value, setIPVStruct);
