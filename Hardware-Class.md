@@ -23,5 +23,11 @@ For this, a distinction has been made in the method names; `setCurrent` will set
 
 One of the member variables of the hardware object is an interface to EPICS. The details of this will be covered in more detail in the [EPICS Interface](./EPICS-Interface) section of the documentation but there are few things worth noting here first.
 
-1. The EPICSInterface is wrapped up in something called a `shared_pointer`, this simply allows us to keep the EPICSInterface variable alive for as long as the hardware object is alive, and it will be destroyed when the hardware object is destroyed as well. More information on Boost shared pointers can be found [here](https://www.boost.org/doc/libs/1_64_0/libs/smart_ptr/shared_ptr.htm)
+1. The EPICSInterface is wrapped up in something called a `shared_pointer`. This simply allows us to keep the EPICSInterface variable alive for as long as the hardware object is alive, and it will be destroyed when the hardware object is destroyed as well. See the EPICSInterface for the Magnet class [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L31).
+
+More information on Boost shared pointers can be found [here](https://www.boost.org/doc/libs/1_64_0/libs/smart_ptr/shared_ptr.htm)
+
+2. The EPICSInterface is used directly by the hardware object to call `caput` which will set the values of PVs. You can find these uses in methods with names like `setEPICSValue`; such as [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L93-L106).
+
+3. 
 
