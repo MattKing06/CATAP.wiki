@@ -1,5 +1,5 @@
 For the ConfigReader to construct the hardware object from its Master Lattice YAML file, we must first define the Hardware object itself. 
-#### Header
+### Header
 We start by defining the member variables and functions for the hardware object in a header file. The example of the Magnet hardware object header can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Magnet.h).
 
 ##### Inheritance
@@ -31,3 +31,16 @@ More information on Boost shared pointers can be found [here](https://www.boost.
 3. The EPICSInterface variable in the hardware object is an EPICSInterface that is specific to that object. It will contain the methods necessary to interact with the PVs associated with that hardware object. 
 For example, a magnet object has a [EPICSMagnetInterface](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp) that presents the functions to call when interacting with EPICS PVs for a Magnet i.e. [updateCurrent](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L44-L74), and [setNewCurrent](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L163-L168).
 
+### Source
+
+The source (.cpp) file for your hardware object will describe how the object itself is constructed and what the member functions actually do. For the majority of hardware objects, the source will describe the getter, setter, and EPICS setter methods defined in the header.
+
+##### Constructor
+
+The constructor will take two arguements: `paramsMap` and `isVirtual`. The `paramsMap` is a map (key = parameter name, value = parameter value) that contains the parameters gathered from the Master Lattice YAML file
+
+From the `paramsMap`, the constructor can set the values for all of the member variables defined in the hardware object like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L14-L40).
+
+`paramsMap` is also passed as an arugment to the parent constructor(general Hardware class) where it is used to construct the map of PVStructs, set the hardware name, type, and machine area; like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L9-L42).
+
+`isVirtual` is a boolean value that dictates whether the object should use Virtual EPICS PV names for the virtual VELA-CLARA accelerator, or the EPICS PV names from the real VELA-CLARA controls system.
