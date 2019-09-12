@@ -8,10 +8,6 @@ Every hardware object that is created should be a child of the general [Hardware
 
 For example, every hardware object will have the variables `hardwareType`, `hardwareName`, `machineArea`, and a map of `PVStructs`. The values of these variables are set in the [Hardware constructor](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Hardware.cpp#L9-L42), which will be called by the constructor of your hardware object automatically upon construction, like [this](https://github.com/MattKing06/CATAP/blob/master/Hardware/source/Magnet.cpp#L15).
 
-##### EPICS Interface 
-
-
-
 ##### Member variables and Functions
 As you can see in the magnet example, the member variables of the class can be split into two groups which we will call offline and online. 
 
@@ -22,3 +18,10 @@ Online variables are associated with the PVs that exist in the `controls_informa
 For the Magnet class, the Online variables are: `current`, `psuState`, `RICurrent`, and `ilkState`. Additionally, we can set values on EPICS using `caput` calls from the EPICSInterface. 
 
 For this, a distinction has been made in the method names; `setCurrent` will set the magnet's current variable, and `setEPICSCurrent` will perform a `caput` to the magnet's `SETI` PV on the controls system. Which in turn will update the magnet's current variable as well.
+
+##### EPICS Interface 
+
+One of the member variables of the hardware object is an interface to EPICS. The details of this will be covered in more detail in the [EPICS Interface](./EPICS-Interface) section of the documentation but there are few things worth noting here first.
+
+1. The EPICSInterface is wrapped up in something called a `shared_pointer`, this simply allows us to keep the EPICSInterface variable alive for as long as the hardware object is alive, and it will be destroyed when the hardware object is destroyed as well. More information on Boost shared pointers can be found [here](https://www.boost.org/doc/libs/1_64_0/libs/smart_ptr/shared_ptr.htm)
+
