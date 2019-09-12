@@ -2,6 +2,10 @@ For the ConfigReader to construct the hardware object from its Master Lattice YA
 #### Header
 We start by defining the member variables and functions for the hardware object in a header file. The example of the Magnet hardware object header can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Magnet.h).
 
+#### Inheritance
+
+#### EPICS Interface 
+
 ##### Member variables and Functions
 As you can see in the magnet example, the member variables of the class can be split into two groups which we will call offline and online. 
 
