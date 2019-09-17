@@ -108,7 +108,7 @@ You will have to create an update function for all of the PVs that you wish to m
 
 ## Source
 
-Once you have defined the update and set functions in your EPICS interface, the source (.cpp) file will essentially define how each of those methods set the corresponding hardware variables. For example, `EPICSMagnetInterface::updateCurrent()` will call `Magnet::setCurrent(double value)` which sets the value of the `current` variable in the Magnet class. 
+Once you have defined the update and set functions in your EPICS interface header, the source (.cpp) file will essentially define how each of those methods set the corresponding hardware variables. For example, `EPICSMagnetInterface::updateCurrent()` will call `Magnet::setCurrent(double value)` which sets the value of the `current` variable in the Magnet class. 
 
 #### Useful functions
 You may also find it useful to create the two following functions: `putValue` and `retrieveUpdateFunctionForRecord`
