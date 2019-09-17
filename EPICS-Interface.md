@@ -16,7 +16,11 @@ To inherit from EPICSInterface, your specific EPICS interface object should have
 #### Member Functions
 The role of your EPICS interface object will be to provide functions that essentially set and update values for PVs using [EPICS channel access](https://epics.anl.gov/base/R3-14/12-docs/CAref.html).
 
+#### Functions for setting PV values
+
 Functions for setting PV values are the simplest to explain since they take 2 arguments that are intuitive: a value, and a `pvStruct`. The pvStruct provides information telling EPICS which PV we want to set, and the value argument is just the value we wish to set the PV to. (An example of this is [`setNewCurrent(value, pvStruct)`](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L163-L168) in EPICSMagnetInterface.)
+
+#### Functions for monitoring PV values
 
 Functions for updating PV values are a bit more complicated. They take a `const struct event_handler_args` as their argument. An `event_handler_args` struct is an EPICS object that holds some vital information used for monitoring PV values so that we can perform actions when they change. 
 
