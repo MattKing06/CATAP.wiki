@@ -1,3 +1,36 @@
+## CMakeLists
+The CMakeLists for Hardware objects can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/CMakeLists.txt). When you add a new hardware object, simply add the names of the files you have created (source, header, and test) to the following section of the `CMakelists.txt` like so:
+
+```CMake
+# in Hardware/CMakeLists.txt #
+message( "Processing Hardware source files...")
+set( SOURCE_FILES
+    source/Hardware.cpp
+    source/Magnet.cpp
+    source/YourNewHardwareObject.cpp
+)
+
+set( INCLUDE_FILES
+    include/Hardware.h
+    include/Magnet.h
+    include/YourNewHardwareObject.h
+)
+
+set( TEST_FILES
+	HardwareTest.cpp
+	MagnetTest.cpp
+        YourNewHardwareObjectTest.cpp
+	)
+
+# rest of CMakeLists.txt
+```
+
+This will allow CMake to package your new hardware object code into the Hardware package ready for compilation.
+
+You will then have to Configure and Generate (using the CMake GUI) to generate your new Visual Studio solution. Instructions for this can be found in the "Configuring with CMake" section of [this page](https://github.com/MattKing06/CATAP/wiki/Cpp-Dev-Setting-Up-a-Development-Environment)
+
+## Hardware Class Files
+
 For the ConfigReader to construct the hardware object from its Master Lattice YAML file, we must first define the Hardware object itself. 
 ## Header
 We start by defining the member variables and functions for the hardware object in a header file. The example of the Magnet hardware object header can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/include/Magnet.h).
@@ -122,33 +155,3 @@ BOOST_AUTO_TEST_CASE(create_empty_magnet_test)
 BOOST_AUTO_TEST_SUITE_END()
 ```
 
-## CMakeLists
-The CMakeLists for Hardware objects can be found [here](https://github.com/MattKing06/CATAP/blob/master/Hardware/CMakeLists.txt). When you add a new hardware object, simply add the names of the files you have created (source, header, and test) to the following section of the `CMakelists.txt` like so:
-
-```CMake
-# in Hardware/CMakeLists.txt #
-message( "Processing Hardware source files...")
-set( SOURCE_FILES
-    source/Hardware.cpp
-    source/Magnet.cpp
-    source/YourNewHardwareObject.cpp
-)
-
-set( INCLUDE_FILES
-    include/Hardware.h
-    include/Magnet.h
-    include/YourNewHardwareObject.h
-)
-
-set( TEST_FILES
-	HardwareTest.cpp
-	MagnetTest.cpp
-        YourNewHardwareObjectTest.cpp
-	)
-
-# rest of CMakeLists.txt
-```
-
-This will allow CMake to package your new hardware object code into the Hardware package ready for compilation.
-
-You will then have to Configure and Generate (using the CMake GUI) to generate your new Visual Studio solution. Instructions for this can be found in the "Configuring with CMake" section of [this page](https://github.com/MattKing06/CATAP/wiki/Cpp-Dev-Setting-Up-a-Development-Environment)
