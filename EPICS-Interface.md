@@ -215,3 +215,26 @@ BOOST_AUTO_TEST_CASE(epics_magnet_interface_put_and_get_value_test)
 ```
 
 ## CMakeLists
+Now that you have your source, header, and test files, you can add them to the CMakeLists.txt in `CATAP/EPICSInterface/CMakeLists.txt`.
+
+```CMake
+# Inside EPICSInterface/CMakeLists.txt
+message( "Processing EPICS Interface source files...")
+set( SOURCE_FILES
+    source/EPICSInterface.cpp
+    source/EPICSMagnetInterface.cpp
+    source/EPICSNewHardwareInterface.cpp
+)
+
+set( INCLUDE_FILES
+    include/EPICSInterface.h
+    include/EPICSMagnetInterface.h 
+    include/EPICSNewHardwareInterface.h
+)
+
+set( TEST_FILES
+    EPICSInterfaceTest.cpp
+    EPICSMagnetInterfaceTest.cpp
+    EPICSNewHardwareInterfaceTest.cpp
+)
+...
