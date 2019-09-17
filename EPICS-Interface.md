@@ -63,9 +63,11 @@ void EPICSMagnetInterface::updateCurrent(const struct event_handler_args args)
   // ...
 }
 ```
-This function will be assigned to the [`updateFunction`](https://github.com/MattKing06/CATAP/blob/master/PV/include/PV.h#L21) variable for a pvStruct within the Factory setup procedure like this:
+This function will be assigned to the [`updateFunction`](https://github.com/MattKing06/CATAP/blob/master/PV/include/PV.h#L21) variable for a pvStruct within the Factory setup procedure where the subscription is created like this:
 ```C++
 /* INSIDE MAGNETFACTORY SETUP PROCEDURE */
+   for (auto &magnet : magnetMap)
+   {
 		for (auto &pv : magPVStructs)
 		{
                         /* setting up other pvStruct variables...*/
@@ -76,6 +78,7 @@ This function will be assigned to the [`updateFunction`](https://github.com/Matt
                           /* create subscription will use pvStruct.updateFunction variable */
 			  magnet.second.epicsInterface->createSubscription(magnet.second, pv.second);
 			}
+   }
 
 /* INSIDE MAGNET EPICS INTERFACE retrieveUpdateFunctionForRecord FUNCTION */
 void EPICSMagnetInterface::retrieveUpdateFunctionForRecord(pvStruct &pvStruct) const
@@ -101,8 +104,114 @@ void EPICSMagnetInterface::retrieveUpdateFunctionForRecord(pvStruct &pvStruct) c
 
 ```
 
+You will have to create an update function for all of the PVs that you wish to monitor, in the Magnet example we have the following update functions: `updateCurrent`, `updateREADI`, `updateRILK`, `updatePSUState`. Which correspond to the PVs: `GETSETI`, `READI`, `RILK`, and `RPOWER` respectively.
+
 ## Source
 
+Once you have defined the update and set functions in your EPICS interface, the source (.cpp) file will essentially define how each of those methods set the corresponding hardware variables. For example, `EPICSMagnetInterface::updateCurrent()` will call `Magnet::setCurrent(double value)` which sets the value of the `current` variable in the Magnet class. 
+
+#### Useful functions
+You may also find it useful to create the two following functions: `putValue` and `retrieveUpdateFunctionForRecord`
+
+##### putValue
+[`putValue`](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L176-L192) is a template function that calls `ca_put` with whichever type you give it.
+
+For example:
+```C++
+/*Calling putValue with a double*/
+  putValue<double>(pvStruct, newCurrentToSet);
+/*Calling putValue with an int*/
+  putValue<int>(pvStruct, newPSUStateToSet);
+```
+
+##### retrieveUpdateFunctionForRecord
+[`retrieveUpdateFunctionForRecord`](https://github.com/MattKing06/CATAP/blob/master/EPICSInterface/source/EPICSMagnetInterface.cpp#L23-L42) will take a pvStruct and set the updateFunction parameter based on the pvStruct record. The following code is from EPICSMagnetInterface:
+```C++
+  void EPICSMagnetInterface::retrieveUpdateFunctionForRecord(pvStruct &pvStruct) const
+{
+	
+	if (pvStruct.pvRecord == "GETSETI")
+	{
+		pvStruct.updateFunction = this->updateCurrent;
+	}
+	if (pvStruct.pvRecord == "RPOWER")
+	{
+		pvStruct.updateFunction = this->updatePSUState;
+	}
+	if (pvStruct.pvRecord == "READI")
+	{
+		pvStruct.updateFunction = this->updateREADI;
+	}
+	if (pvStruct.pvRecord == "RILK")
+	{
+		pvStruct.updateFunction = this->updateRILK;
+	}
+}
+```
+This will be called from the MagnetFactory setup function which allows us to keep the EPICS-specific code out of the Factory classes.
+
 ## Test
+
+For unit tests to run EPICS related code, you must be set to work with the Virtual Accelerator. This will involve changing your system environment variables `EPICS_CA_ADDR_LIST` and `EPICS_CA_SERVER_PORT` (Please ask a CATAP developer for help with this). 
+
+#### Example Unit Test
+``` C++
+
+#define BOOST_TEST_MODULE EPICSShutterInterfaceTest
+// Boost includes
+#include <boost/test/unit_test.hpp>
+// Standard Library includes
+#include <string>
+// CATAP includes
+#include <EPICSMagnetInterface.h>
+// EPICS includes
+#ifndef __CINT__
+#include <cadef.h>
+#endif
+
+BOOST_AUTO_TEST_CASE(epics_magnet_interface_put_and_get_value_test)
+{
+        // create your epicsInterface
+	EPICSMagnetInterface epicsInterface = EPICSMagnetInterface();
+        // create a dummy pvStruct for set
+	pvStruct setIPV;
+        // set parameters of pvStruct for set
+	setIPV.fullPVName = "VM-CLA-C2V-MAG-VCOR-01";
+	setIPV.pvRecord = "SETI";
+	epicsInterface.retrieveCHID(setIPV);
+	epicsInterface.retrieveCHTYPE(setIPV);
+	epicsInterface.retrieveCOUNT(setIPV);
+        // create a dummy pvStruct for get
+	pvStruct getSetIPV;
+        // set parameters of pvStruct for get
+	getSetIPV.fullPVName = "VM-CLA-C2V-MAG-VCOR-01";
+	getSetIPV.pvRecord = "GETSETI";
+	epicsInterface.retrieveCHID(getSetIPV);
+	epicsInterface.retrieveCHTYPE(getSetIPV);
+	epicsInterface.retrieveCOUNT(getSetIPV);
+        //check if we are connected to EPICS
+	if (ca_state(setIPV.CHID) == cs_conn)
+	{
+                // check we have read and write access to the set PV
+		BOOST_CHECK_EQUAL(ca_read_access(setIPV.CHID), 1);
+		BOOST_CHECK_EQUAL(ca_write_access(setIPV.CHID), 1);
+		srand(time(NULL));
+                // create a random value that we can set
+		double currentToSet = rand() % 10 + 1.0;
+                // set PV value from epicsInterface
+		epicsInterface.putValue(setIPV, currentToSet);
+		double returnValue;
+                // call ca_get directly and assign its value to returnValue variable
+		ca_get(getSetIPV.CHTYPE, getSetIPV.CHID, &returnValue);
+		ca_pend_io(CA_PEND_IO_TIMEOUT);
+                // check value returns from ca_get is the same as our currentToSet variable
+		BOOST_CHECK_EQUAL(returnValue, currentToSet);
+	}
+	else
+	{
+		TEST_LOGGER.printMessage("CANNOT CONNECT TO EPICS");
+	}
+}
+```
 
 ## CMakeLists
