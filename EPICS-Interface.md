@@ -157,7 +157,7 @@ For unit tests to run EPICS related code, you must be set to work with the Virtu
 #### Example Unit Test
 ``` C++
 
-#define BOOST_TEST_MODULE EPICSShutterInterfaceTest
+#define BOOST_TEST_MODULE EPICSMagnetInterfaceTest
 // Boost includes
 #include <boost/test/unit_test.hpp>
 // Standard Library includes
