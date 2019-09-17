@@ -59,6 +59,44 @@ void EPICSMagnetInterface::updateCurrent(const struct event_handler_args args)
   // ...
 }
 ```
+This function will be assigned to the [`updateFunction`](https://github.com/MattKing06/CATAP/blob/master/PV/include/PV.h#L21) variable for a pvStruct within the Factory setup procedure like this:
+```C++
+/* INSIDE MAGNETFACTORY SETUP PROCEDURE */
+		for (auto &pv : magPVStructs)
+		{
+                        /* setting up other pvStruct variables...*/
+			magnet.second.epicsInterface->retrieveUpdateFunctionForRecord(pv.second);
+			/* ... */
+                        if (pv.second.monitor)
+			{
+                          /* create subscription will use pvStruct.updateFunction variable */
+			  magnet.second.epicsInterface->createSubscription(magnet.second, pv.second);
+			}
+
+/* INSIDE MAGNET EPICS INTERFACE retrieveUpdateFunctionForRecord FUNCTION */
+void EPICSMagnetInterface::retrieveUpdateFunctionForRecord(pvStruct &pvStruct) const
+{
+	
+	if (pvStruct.pvRecord == "GETSETI")
+	{
+		pvStruct.updateFunction = this->updateCurrent;
+	}
+	if (pvStruct.pvRecord == "RPOWER")
+	{
+		pvStruct.updateFunction = this->updatePSUState;
+	}
+	if (pvStruct.pvRecord == "READI")
+	{
+		pvStruct.updateFunction = this->updateREADI;
+	}
+	if (pvStruct.pvRecord == "RILK")
+	{
+		pvStruct.updateFunction = this->updateRILK;
+	}
+}
+
+```
+
 ## Source
 
 ## Test
