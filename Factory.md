@@ -108,8 +108,10 @@ std::map<std::string, double> MagnetFactory::getCurrents(const std::vector<std::
 We will define 2 types of functions in the Factory class header: a `setup` function, and Hardware related functions.
 The example of a MagnetFactory header file can be found [here](https://github.com/MattKing06/CATAP/blob/master/Factories/include/MagnetFactory.h).
 
+#### Populate Hardware Map
+
 #### Setup Function
-To be able to 
+To be able to  
 
 ## Source 
 
