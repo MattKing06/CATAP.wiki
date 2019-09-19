@@ -23,3 +23,13 @@ set( TEST_FILES
 )
 ...
 ```
+
+## Factory Class Files
+
+A factory class will be responsible for creating, connecting (to EPICS), and storing the hardware objects you want to create. It will also be able to access all of the hardware objects that are created. This makes the factory an ideal class for performing functions on multiple hardware objects at once!
+
+## Header
+
+## Source 
+
+## Test
