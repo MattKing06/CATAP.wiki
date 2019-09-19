@@ -47,7 +47,8 @@ void MagnetFactory::MagnetFactory(/*isVirtual=*/true)
   reader = ConfigReader("Magnet", isVirtual);
 }
 /*Inside configReader constructor*/
-ConfigReader::ConfigReader(const std::string &hardwareType, const bool &isVirtual) : /*initialise configReader.isVirtual to isVirtual value from magnetFactory*/ isVirtual(isVirtual),
+ConfigReader::ConfigReader(const std::string &hardwareType, const bool &isVirtual) : 
+/*initialise configReader.isVirtual to isVirtual value from magnetFactory*/ isVirtual(isVirtual),
 hardwareFolder(hardwareType)
 {
 	yamlFileDestination = MASTER_LATTICE_FILE_LOCATION + SEPARATOR + hardwareFolder;
@@ -61,6 +62,7 @@ if (controlsInformation["PV"].as<bool>())
 		std::string controlRecords = controlsInformation["records"].as<std::string>();
 		boost::trim_left(controlRecords);
 		std::pair<std::string, std::string> pvAndRecordPair;
+                /*decide which name to use when constructing pvStructs*/
 		if (this->isVirtual)
 		{
 			pvAndRecordPair = std::make_pair(configInformationNode["properties"]["virtual_name"].as<std::string>(), controlRecords);
