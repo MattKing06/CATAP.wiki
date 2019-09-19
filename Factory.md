@@ -75,9 +75,34 @@ if (controlsInformation["PV"].as<bool>())
 	}
 ```
 
+By creating PVs that use the `virtual_name` of the hardware, we are only able to communicate with the Virtual Accelerator. If `isVirtual` is set to False, then we will only be able to access PVs that are on the real VELA/CLARA Accelerator.
+
 #### configReader
 
+In the context of a hardwareFactory, the configReader member `reader` will set up all hardware objects that are defined by Master Lattice YAML files. It will fill the hardwareMap (passed by reference) with constructed objects, ready to be used throughout the Factory class.
+
 #### hardwareMap
+
+The hardwareMap is the holder of all the hardware objects created from the Master Lattice YAML files within your hardware directory. Once you have defined your Hardware class you will be able to create the hardwareMap `std::map<std::string, Hardware> hardwareMap`. 
+
+It contains key,value pairs where the key is the PV name (`CLA-C2V-MAG-HCOR-01`) and the value being the hardware object associated with that name (`Magnet`).
+
+The hardwareMap will be used to access individual/multiple hardware objects to perform tasks on them via the factory member functions. See the snippet of `MagnetFactory::getCurrents(std::vector<std::string> magNames)` below:
+```C++
+std::map<std::string, double> MagnetFactory::getCurrents(const std::vector<std::string>& names)
+{
+	std::map<std::string, double> currents;
+	for (auto name : names)
+	{
+                // searching the keys of magnetMap for the names in the vector.
+		double current = magnetMap.find(name)->second.getCurrent();
+		currents[name] = current;
+	}
+	return currents;
+}
+```
+
+
 
 ### Member Functions
 We will define 2 types of functions in the Factory class header: a `setup` function, and Hardware related functions.
