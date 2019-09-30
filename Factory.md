@@ -103,9 +103,10 @@ std::map<std::string, double> MagnetFactory::getCurrents(const std::vector<std::
 ```
 
 
+## Source
 
 ### Member Functions
-We will define 2 types of functions in the Factory class header: a `setup` function, and Hardware related functions.
+We will define 2 types of functions in the Factory class: a `setup` function, and Hardware related functions.
 The example of a MagnetFactory header file can be found [here](https://github.com/MattKing06/CATAP/blob/master/Factories/include/MagnetFactory.h).
 
 #### Populate Hardware Map
@@ -159,6 +160,43 @@ The setup function for the magnetFactory is as follows:
 	}
 ```
 
-## Source 
+#### Hardware related functions
+The hardware factory will be the main way of interacting with the hardware objects via Python. So we will want to define functions that act on single, multiple, and all hardware objects present in the factory's hardware map. An example of the 3 implementations for the `getCurrent` function are shown below:
+
+```C++
+double MagnetFactory::getCurrent(const std::string& name)
+{
+	if (!hasBeenSetup)
+	{
+	    messenger.printDebugMessage("Please call MagnetFactory.setup(VERSION)");
+	}
+	else
+	{
+	    return magnetMap.find(name)->second.getCurrent();
+	}
+	return std::numeric_limits<double>::min();
+}
+std::map<std::string, double> MagnetFactory::getCurrents(const std::vector<std::string>& names)
+{
+	std::map<std::string, double> currents;
+	for (auto name : names)
+	{
+           double current = magnetMap.find(name)->second.getCurrent();
+	   currents[name] = current;
+	}
+	return currents;
+}
+std::map<std::string, double> MagnetFactory::getAllCurrents()
+{
+      std::map<std::string, double> currents;
+      for (auto magnet : magnetMap)
+      {
+          double current = magnet.second.getCurrent();
+          currents[magnet.first] = current;
+      }
+      return currents;
+}
+
+```
 
 ## Test
