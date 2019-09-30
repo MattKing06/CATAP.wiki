@@ -109,9 +109,55 @@ We will define 2 types of functions in the Factory class header: a `setup` funct
 The example of a MagnetFactory header file can be found [here](https://github.com/MattKing06/CATAP/blob/master/Factories/include/MagnetFactory.h).
 
 #### Populate Hardware Map
+All hardware objects created by the factory will be stored in the hardware map. These will be setup by the ConfigReader which parses the Master Lattice YAML configuration files. The populate hardware map function will look like this:
+```C++
+void MagnetFactory::populateMagnetMap()
+{
+	if (!reader.hasMoreFilesToParse())
+	{
+		throw std::runtime_error("Did not receive configuration parameters from ConfigReader, please contact support");
+	}
+        // while we have more files to parse from the hardware directory
+	while (reader.hasMoreFilesToParse())
+	{
+                //pass in the member variable magnetMap by reference,
+                // so magnets created in ConfigReader stay alive.
+		reader.parseNextYamlFile(magnetMap);
+	}
+}
+```
+This will be the first function called from within the hardware factory `setup` function.
 
 #### Setup Function
-To be able to  
+Once our hardware map has been populated with hardware objects, the only thing left to do is setup their PVStructs with the appropriate values from EPICS. This will involve retrieiving PV related parameters from the epics interface, and setting up any subscriptions for the monitoring PVs.
+
+The setup function for the magnetFactory is as follows:
+```C++
+	populateMagnetMap();
+        // loop through all the magnet objects
+	for (auto &magnet : magnetMap)
+	{
+                //get the pvStruct vector for each magnet
+		std::map<std::string, pvStruct>& magPVStructs = magnet.second.getPVStructs();
+		for (auto &pv : magPVStructs)
+		{
+                        // setting up PVStruct information for each PV
+			std::string pvAndRecordName = pv.second.fullPVName + ":" + pv.first;
+			retrieveMonitorStatus(pv.second);
+			magnet.second.epicsInterface->retrieveCHID(pv.second);
+			magnet.second.epicsInterface->retrieveCHTYPE(pv.second);
+			magnet.second.epicsInterface->retrieveCOUNT(pv.second);
+			magnet.second.epicsInterface->retrieveUpdateFunctionForRecord(pv.second);
+			// not sure how to set the mask from EPICS yet.
+			pv.second.MASK = DBE_VALUE;
+                        // when the PV is a monitor PV, we will set up a subscription to the PV.
+			if (pv.second.monitor)
+			{
+				magnet.second.epicsInterface->createSubscription(magnet.second, pv.second);
+			}
+		}
+	}
+```
 
 ## Source 
 
