@@ -199,4 +199,22 @@ std::map<std::string, double> MagnetFactory::getAllCurrents()
 
 ```
 
+#### Python-typed hardware functions
+For the above 3 functions to work in Python, we must take python-type arguments and return python-type results.
+
+We can use the `Boost.Python` type classes for our `getCurrents_Py` function. All functions that relate to Python exposure benefit from having the suffix `_Py`.
+
+Generally, any function that uses a `std::vector` will need to use `boost::python::list` and any function that uses a `std::map` will need to use a `boost::python::dict`. See the example of `getCurrents` below.
+
+```C++
+boost::python::dict MagnetFactory::getCurrents_Py(boost::python::list magNames)
+{
+	std::map<std::string, double> currents;
+	std::vector<std::string> magNamesVector = to_std_vector<std::string>(magNames);
+	currents = getCurrents(magNamesVector);
+	boost::python::dict newPyDict = to_py_dict(currents);
+	return newPyDict;
+}
+```
+
 ## Test
