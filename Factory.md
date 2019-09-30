@@ -238,3 +238,5 @@ BOOST_AUTO_TEST_CASE(magnet_factory_turn_on_magnet_test)
 	BOOST_CHECK_EQUAL(magFac.getPSUState(testMagnetName), 1);
 }
 ```
+
+For the full unit test suite of the magnetFactory, see [here](https://github.com/MattKing06/CATAP/blob/master/Factories/test/MagnetFactoryTest.cpp)
