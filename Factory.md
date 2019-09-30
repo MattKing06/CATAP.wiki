@@ -106,7 +106,7 @@ std::map<std::string, double> MagnetFactory::getCurrents(const std::vector<std::
 ## Source
 
 ### Member Functions
-We will define 2 types of functions in the Factory class: a `setup` function, and Hardware related functions.
+We will define 2 types of functions in the Factory class: setup functions, and Hardware related functions.
 The example of a MagnetFactory header file can be found [here](https://github.com/MattKing06/CATAP/blob/master/Factories/include/MagnetFactory.h).
 
 #### Populate Hardware Map
@@ -218,3 +218,23 @@ boost::python::dict MagnetFactory::getCurrents_Py(boost::python::list magNames)
 ```
 
 ## Test
+The unit test cases for a hardware factory should involve 3 things: 
+- create/setup a hardware factory
+- use the setter function to set a property
+- use the getter function to check that property has changed
+
+Below is a test example for magnetFactory, in this test case we are changing the magnet PSU state and checking the result is as expected:
+```C++
+BOOST_AUTO_TEST_CASE(magnet_factory_turn_on_magnet_test)
+{
+	std::string testMagnetName = "VM-CLA-C2V-MAG-HCOR-01";
+        // create/setup magnetFactory
+	MagnetFactory magFac = MagnetFactory(true);
+	magFac.setup("nominal");
+        // use the setter function to set PSU State to ON
+	magFac.turnOn(testMagnetName);
+	std::this_thread::sleep_for(std::chrono::seconds(1));
+        // use the getter function to check that PSU state has changed
+	BOOST_CHECK_EQUAL(magFac.getPSUState(testMagnetName), 1);
+}
+```
