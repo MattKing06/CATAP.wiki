@@ -26,8 +26,18 @@ There are 3 classes that you will have to expose:
 - The factory class for that hardware object
 - The EPICS Interface for that hardware object
 
-## Necessary Methods to Expose
+### Class Exposure
+When exposing a class, for example a Magnet, you will write:
+```C++
+boost::python::class_<Magnet>("Magnet", boost::python::no_init);
+```
+The `boost::python::class_` part tells Boost.Python that you want to expose this as a Python class.
+The `<Magnet>` part tells Boost Python the Type of the class you want to expose so it can access methods/variables from that class etc.
+The `("Magnet", boost::python::no_init)` part tells Boost Python what you want your class to be referred to as in Python (in this case we want it to be called Magnet) and the `boost::python::no_init` tells Boost Python that this class does not need a list of arguments to be initialized.
 
-## Necessary Variables to Expose
+### Function Exposure
+
+
+### Variable Exposure
 
 ## Optional Extra Exposure
