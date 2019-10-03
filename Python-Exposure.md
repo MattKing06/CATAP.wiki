@@ -10,10 +10,21 @@ CATAP will utilise the [Boost.Python framework](https://www.boost.org/doc/libs/1
 When exposing your C++ to Python, there is some "Boiler-plate" code that will need to be included:
 
 ### DEFINES
-```C++
 
-```
+### Includes
+Below is a list of the headers that you should include when exposing your C++ hardware class to Python:
+- The header of your hardware class
+- `<boost/python.hpp>`
+- `<boost/python/suite/indexing/map_indexing_suite.hpp>`
+- `<boost/python/suite/indexing/vector_indexing_suite.hpp>`
+- `<boost/python/enum.hpp>`
+
+Any other headers you choose to include should only be used explicitly within your exposure to reduce redundancies.
 ## Necessary Classes to Expose
+There are 3 classes that you will have to expose:
+- The hardware class you have created
+- The factory class for that hardware object
+- The EPICS Interface for that hardware object
 
 ## Necessary Methods to Expose
 
