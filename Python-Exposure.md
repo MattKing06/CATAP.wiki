@@ -88,3 +88,5 @@ boost::python::class_<Magnet, boost::python::bases<Hardware>, boost::noncopyable
 
 
 ## Optional Extra Exposure
+
+Now we have looked at the 3 main types of things you will expose to Python (class, function, variable), you have the tools to exposure any optional extras from C++ to Python.
